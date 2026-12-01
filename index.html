@@ -12,13 +12,80 @@
             display: flex;
             flex-direction: column;
         }
+
+        /* Splash Screen */
+        #splash {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        #splash img {
+            width: 120px;
+            height: 120px;
+            border-radius: 24px;
+            object-fit: cover;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+        }
+
+        #splash h1 {
+            font-size: 28px;
+            color: #60a5fa;
+            margin-bottom: 8px;
+        }
+
+        #splash p {
+            font-size: 15px;
+            color: #94a3b8;
+        }
+
+        .puntos {
+            margin-top: 30px;
+            display: flex;
+            gap: 6px;
+        }
+
+        .puntos span {
+            width: 10px;
+            height: 10px;
+            background: #60a5fa;
+            border-radius: 50%;
+            animation: pulse 1.4s infinite ease-in-out;
+        }
+
+        .puntos span:nth-child(1) { animation-delay: 0s; }
+        .puntos span:nth-child(2) { animation-delay: 0.2s; }
+        .puntos span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes pulse {
+            0%, 80%, 100% {
+                transform: scale(0.8);
+                opacity: 0.5;
+            }
+            40% {
+                transform: scale(1.2);
+                opacity: 1;
+            }
+        }
+
         header {
             padding: 20px;
             text-align: center;
             color: white;
         }
+
         h1 { font-size: 24px; color: #60a5fa; }
         .subtitulo { font-size: 14px; color: #94a3b8; margin-top: 5px; }
+
         #chat {
             flex: 1;
             padding: 15px;
@@ -27,6 +94,7 @@
             width: 100%;
             overflow-y: auto;
         }
+
         .mensaje {
             margin-bottom: 16px;
             padding: 12px 16px;
@@ -34,23 +102,27 @@
             max-width: 85%;
             line-height: 1.5;
         }
+
         .usuario {
             background: #3b82f6;
             color: white;
             margin-left: auto;
             border-bottom-right-radius: 4px;
         }
+
         .ia {
             background: rgba(96, 165, 250, 0.2);
             color: #e2e8f0;
             margin-right: auto;
             border-bottom-left-radius: 4px;
         }
+
         .escribiendo {
             font-style: italic;
             color: #94a3b8;
             font-size: 14px;
         }
+
         #entrada {
             display: flex;
             padding: 15px;
@@ -59,6 +131,7 @@
             width: 100%;
             gap: 10px;
         }
+
         #texto {
             flex: 1;
             padding: 14px 18px;
@@ -69,7 +142,9 @@
             color: white;
             outline: none;
         }
+
         #texto::placeholder { color: #94a3b8; }
+
         #enviar {
             padding: 14px 24px;
             background: #3b82f6;
@@ -79,27 +154,48 @@
             font-size: 16px;
             cursor: pointer;
         }
+
         #enviar:disabled { background: #475569; cursor: not-allowed; }
+
         .carga {
             text-align: center;
             padding: 10px;
             color: #94a3b8;
             font-size: 13px;
         }
+
+        .oculto {
+            display: none !important;
+        }
     </style>
 </head>
 <body>
-    <header>
+
+    <!-- Splash Screen -->
+    <div id="splash">
+        <img src="TU-LOGO-AQUI.png" alt="Logo Génesis IA">
         <h1>✨ Génesis IA</h1>
-        <p class="subtitulo">Tu asistente inteligente • Lista para ayudarte</p>
-    </header>
+        <p>Tu asistente inteligente</p>
+        <div class="puntos">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
 
-    <div id="carga" class="carga">🔄 Cargando inteligencia... Por favor esperá unos segundos...</div>
-    <div id="chat"></div>
+    <div id="contenido-app" class="oculto">
+        <header>
+            <h1>✨ Génesis IA</h1>
+            <p class="subtitulo">Tu asistente inteligente • Lista para ayudarte</p>
+        </header>
 
-    <div id="entrada" style="display:none;">
-        <input type="text" id="texto" placeholder="Escribí tu mensaje..." onkeypress="if(event.key==='Enter') enviarMensaje()">
-        <button id="enviar" onclick="enviarMensaje()">Enviar</button>
+        <div id="carga" class="carga">🔄 Cargando inteligencia... Por favor esperá unos segundos...</div>
+        <div id="chat"></div>
+
+        <div id="entrada" style="display:none;">
+            <input type="text" id="texto" placeholder="Escribí tu mensaje..." onkeypress="if(event.key==='Enter') enviarMensaje()">
+            <button id="enviar" onclick="enviarMensaje()">Enviar</button>
+        </div>
     </div>
 
     <script type="module">
@@ -112,6 +208,8 @@
         const chat = document.getElementById('chat');
         const entrada = document.getElementById('entrada');
         const carga = document.getElementById('carga');
+        const splash = document.getElementById('splash');
+        const contenidoApp = document.getElementById('contenido-app');
 
         function agregarMensaje(texto, clase) {
             const div = document.createElement('div');
@@ -128,11 +226,16 @@
                     max_new_tokens: 150,
                     temperature: 0.7
                 });
+
+                splash.style.display = 'none';
+                contenidoApp.classList.remove('oculto');
                 
                 carga.style.display = 'none';
                 entrada.style.display = 'flex';
                 agregarMensaje('¡Hola! 👋 Soy Génesis. Estoy lista. Escribime lo que quieras saber.', 'ia');
             } catch (err) {
+                splash.style.display = 'none';
+                contenidoApp.classList.remove('oculto');
                 carga.innerHTML = '⚠️ No se pudo cargar la IA. Revisá tu conexión y recargá la página.';
                 console.error(err);
             }
@@ -168,6 +271,7 @@
 
         iniciarIA();
     </script>
+
 </body>
 </html>
 nueva IA sin claves
