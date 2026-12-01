@@ -1,277 +1,161 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Génesis IA</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
-        body {
-            background: linear-gradient(135deg, #1a1a2e, #16213e);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        /* Splash Screen */
-        #splash {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100vh;
-            background: linear-gradient(135deg, #1a1a2e, #16213e);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            z-index: 9999;
-        }
-
-        #splash img {
-            width: 120px;
-            height: 120px;
-            border-radius: 24px;
-            object-fit: cover;
-            margin-bottom: 20px;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
-        }
-
-        #splash h1 {
-            font-size: 28px;
-            color: #60a5fa;
-            margin-bottom: 8px;
-        }
-
-        #splash p {
-            font-size: 15px;
-            color: #94a3b8;
-        }
-
-        .puntos {
-            margin-top: 30px;
-            display: flex;
-            gap: 6px;
-        }
-
-        .puntos span {
-            width: 10px;
-            height: 10px;
-            background: #60a5fa;
-            border-radius: 50%;
-            animation: pulse 1.4s infinite ease-in-out;
-        }
-
-        .puntos span:nth-child(1) { animation-delay: 0s; }
-        .puntos span:nth-child(2) { animation-delay: 0.2s; }
-        .puntos span:nth-child(3) { animation-delay: 0.4s; }
-
-        @keyframes pulse {
-            0%, 80%, 100% {
-                transform: scale(0.8);
-                opacity: 0.5;
-            }
-            40% {
-                transform: scale(1.2);
-                opacity: 1;
-            }
-        }
-
-        header {
-            padding: 20px;
-            text-align: center;
-            color: white;
-        }
-
-        h1 { font-size: 24px; color: #60a5fa; }
-        .subtitulo { font-size: 14px; color: #94a3b8; margin-top: 5px; }
-
-        #chat {
-            flex: 1;
-            padding: 15px;
-            max-width: 600px;
-            margin: 0 auto;
-            width: 100%;
-            overflow-y: auto;
-        }
-
-        .mensaje {
-            margin-bottom: 16px;
-            padding: 12px 16px;
-            border-radius: 18px;
-            max-width: 85%;
-            line-height: 1.5;
-        }
-
-        .usuario {
-            background: #3b82f6;
-            color: white;
-            margin-left: auto;
-            border-bottom-right-radius: 4px;
-        }
-
-        .ia {
-            background: rgba(96, 165, 250, 0.2);
-            color: #e2e8f0;
-            margin-right: auto;
-            border-bottom-left-radius: 4px;
-        }
-
-        .escribiendo {
-            font-style: italic;
-            color: #94a3b8;
-            font-size: 14px;
-        }
-
-        #entrada {
-            display: flex;
-            padding: 15px;
-            max-width: 600px;
-            margin: 0 auto;
-            width: 100%;
-            gap: 10px;
-        }
-
-        #texto {
-            flex: 1;
-            padding: 14px 18px;
-            border: none;
-            border-radius: 25px;
-            font-size: 16px;
-            background: rgba(255,255,255,0.1);
-            color: white;
-            outline: none;
-        }
-
-        #texto::placeholder { color: #94a3b8; }
-
-        #enviar {
-            padding: 14px 24px;
-            background: #3b82f6;
-            color: white;
-            border: none;
-            border-radius: 25px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-
-        #enviar:disabled { background: #475569; cursor: not-allowed; }
-
-        .carga {
-            text-align: center;
-            padding: 10px;
-            color: #94a3b8;
-            font-size: 13px;
-        }
-
-        .oculto {
-            display: none !important;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17132f">
+  <title>Génesis IA</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; font-family: Arial, sans-serif;
+      color: #f7f5ff; background: radial-gradient(circle at top, #34236b, #17132f 55%);
+      display: flex; justify-content: center;
+    }
+    .app { width: 100%; max-width: 760px; min-height: 100vh; display: flex; flex-direction: column; padding: 16px; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding: 8px 2px 18px; }
+    .brand { display:flex; align-items:center; gap:11px; }
+    .logo { width:42px; height:42px; border-radius:14px; display:grid; place-items:center; font-size:22px; background:linear-gradient(135deg,#a78bfa,#4f46e5); }
+    h1 { margin:0; font-size:20px; } .subtitle { margin-top:4px; color:#bcb4dc; font-size:12px; }
+    button { border:0; cursor:pointer; color:white; border-radius:12px; padding:11px 14px; font-weight:600; }
+    #newChat { background:#39315c; }
+    #messages { flex:1; overflow-y:auto; padding:8px 2px 18px; display:flex; flex-direction:column; gap:14px; }
+    .welcome { margin:auto 0; text-align:center; padding:28px 12px; color:#d9d2f5; }
+    .welcome .spark { font-size:40px; }
+    .welcome h2 { color:white; margin:12px 0 8px; }
+    .welcome p { line-height:1.5; font-size:14px; }
+    .msg { max-width:88%; padding:13px 15px; border-radius:17px; line-height:1.5; white-space:pre-wrap; overflow-wrap:anywhere; }
+    .user { align-self:flex-end; background:linear-gradient(135deg,#6d5ce7,#5144b8); border-bottom-right-radius:5px; }
+    .bot { align-self:flex-start; background:#292342; border:1px solid #40365f; border-bottom-left-radius:5px; }
+    .typing { color:#c7bce9; font-size:13px; padding:4px 8px; }
+    .composer { display:flex; gap:9px; padding:12px; background:#211c3b; border:1px solid #40365f; border-radius:18px; }
+    textarea { flex:1; min-width:0; resize:none; max-height:120px; border:0; outline:0; color:white; background:transparent; font:16px Arial; padding:9px 4px; }
+    textarea::placeholder { color:#aaa0cb; }
+    #send { background:linear-gradient(135deg,#8b5cf6,#5b4bd8); min-width:54px; font-size:18px; }
+    #send:disabled { opacity:.55; cursor:default; }
+    .foot { color:#a99fc8; font-size:11px; text-align:center; padding:10px 0 2px; }
+  </style>
 </head>
 <body>
+  <main class="app">
+    <header>
+      <div class="brand">
+        <div class="logo">✦</div>
+        <div><h1>Génesis IA</h1><div class="subtitle">Tu asistente inteligente</div></div>
+      </div>
+      <button id="newChat" type="button">＋ Nuevo chat</button>
+    </header>
 
-    <!-- Splash Screen -->
-    <div id="splash">
-        <img src="TU-LOGO-AQUI.png" alt="Logo Génesis IA">
-        <h1>✨ Génesis IA</h1>
-        <p>Tu asistente inteligente</p>
-        <div class="puntos">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
-    </div>
+    <section id="messages" aria-live="polite">
+      <div class="welcome" id="welcome">
+        <div class="spark">✧</div>
+        <h2>¡Hola! Soy Génesis IA</h2>
+        <p>Estoy aquí para ayudarte a aprender, crear ideas y responder tus preguntas.</p>
+      </div>
+    </section>
 
-    <div id="contenido-app" class="oculto">
-        <header>
-            <h1>✨ Génesis IA</h1>
-            <p class="subtitulo">Tu asistente inteligente • Lista para ayudarte</p>
-        </header>
+    <form id="chatForm" class="composer">
+      <textarea id="prompt" rows="1" maxlength="4000" placeholder="Escribí tu mensaje..." aria-label="Tu mensaje"></textarea>
+      <button id="send" type="submit" aria-label="Enviar">➤</button>
+    </form>
+    <div class="foot">Las respuestas se generan mediante una conexión segura al servidor de IA.</div>
+  </main>
 
-        <div id="carga" class="carga">🔄 Cargando inteligencia... Por favor esperá unos segundos...</div>
-        <div id="chat"></div>
+<script>
+  // IMPORTANTE: reemplazá esta dirección por la URL HTTPS de tu servidor.
+  // No pongas tu clave API de Gemini en este archivo.
+  const API_URL = "https://TU-SERVIDOR.com/api/chat";
 
-        <div id="entrada" style="display:none;">
-            <input type="text" id="texto" placeholder="Escribí tu mensaje..." onkeypress="if(event.key==='Enter') enviarMensaje()">
-            <button id="enviar" onclick="enviarMensaje()">Enviar</button>
-        </div>
-    </div>
+  const messagesEl = document.getElementById("messages");
+  const form = document.getElementById("chatForm");
+  const promptEl = document.getElementById("prompt");
+  const sendBtn = document.getElementById("send");
+  const newChatBtn = document.getElementById("newChat");
 
-    <script type="module">
-        import { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2/dist/transformers.min.js';
-        
-        env.allowLocalModels = false;
-        env.useBrowserCache = true;
+  let history = [];
+  let busy = false;
 
-        let generador = null;
-        const chat = document.getElementById('chat');
-        const entrada = document.getElementById('entrada');
-        const carga = document.getElementById('carga');
-        const splash = document.getElementById('splash');
-        const contenidoApp = document.getElementById('contenido-app');
+  function addMessage(text, role) {
+    const welcome = document.getElementById("welcome");
+    if (welcome) welcome.remove();
+    const bubble = document.createElement("div");
+    bubble.className = "msg " + (role === "user" ? "user" : "bot");
+    bubble.textContent = text;
+    messagesEl.appendChild(bubble);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+    return bubble;
+  }
 
-        function agregarMensaje(texto, clase) {
-            const div = document.createElement('div');
-            div.className = `mensaje ${clase}`;
-            div.textContent = texto;
-            chat.appendChild(div);
-            chat.scrollTop = chat.scrollHeight;
-            return div;
-        }
+  function setBusy(value) {
+    busy = value;
+    sendBtn.disabled = value;
+    promptEl.disabled = value;
+    sendBtn.textContent = value ? "…" : "➤";
+  }
 
-        async function iniciarIA() {
-            try {
-                generador = await pipeline('text-generation', 'Xenova/distilgpt2', {
-                    max_new_tokens: 150,
-                    temperature: 0.7
-                });
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const message = promptEl.value.trim();
+    if (!message || busy) return;
 
-                splash.style.display = 'none';
-                contenidoApp.classList.remove('oculto');
-                
-                carga.style.display = 'none';
-                entrada.style.display = 'flex';
-                agregarMensaje('¡Hola! 👋 Soy Génesis. Estoy lista. Escribime lo que quieras saber.', 'ia');
-            } catch (err) {
-                splash.style.display = 'none';
-                contenidoApp.classList.remove('oculto');
-                carga.innerHTML = '⚠️ No se pudo cargar la IA. Revisá tu conexión y recargá la página.';
-                console.error(err);
-            }
-        }
+    if (API_URL.includes("TU-SERVIDOR.com")) {
+      addMessage("Todavía falta conectar el servidor. Primero hay que publicar el servidor seguro y pegar aquí su dirección HTTPS.", "bot");
+      return;
+    }
 
-        window.enviarMensaje = async function() {
-            const texto = document.getElementById('texto').value.trim();
-            if (!texto || !generador) return;
+    addMessage(message, "user");
+    promptEl.value = "";
+    history.push({ role: "user", content: message });
+    const typing = addMessage("Génesis está pensando…", "bot");
+    setBusy(true);
 
-            agregarMensaje(texto, 'usuario');
-            document.getElementById('texto').value = '';
-            
-            const escribiendo = agregarMensaje('Pensando...', 'ia escribiendo');
-            document.getElementById('enviar').disabled = true;
+    try {
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: history })
+      });
 
-            try {
-                const resultado = await generador(texto, {
-                    max_new_tokens: 150,
-                    temperature: 0.7,
-                    do_sample: true
-                });
-                
-                escribiendo.remove();
-                agregarMensaje(resultado[0].generated_text, 'ia');
-            } catch (err) {
-                escribiendo.remove();
-                agregarMensaje('Lo siento, tuve un problema al pensar. Intentá de nuevo.', 'ia');
-                console.error(err);
-            }
-            
-            document.getElementById('enviar').disabled = false;
-        }
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(data.error || "El servidor respondió con un error (" + response.status + ").");
+      }
+      if (!data.reply || typeof data.reply !== "string") {
+        throw new Error("El servidor no devolvió una respuesta válida.");
+      }
 
-        iniciarIA();
-    </script>
+      typing.textContent = data.reply;
+      history.push({ role: "assistant", content: data.reply });
+    } catch (error) {
+      typing.textContent = "No pude conectarme. Revisá tu conexión a internet o la dirección del servidor e intentá de nuevo.";
+      console.error(error);
+    } finally {
+      setBusy(false);
+      promptEl.focus();
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+  });
 
+  newChatBtn.addEventListener("click", () => {
+    history = [];
+    messagesEl.innerHTML = `
+      <div class="welcome" id="welcome">
+        <div class="spark">✧</div>
+        <h2>¡Hola! Soy Génesis IA</h2>
+        <p>Chat nuevo. ¿Qué te gustaría hacer hoy?</p>
+      </div>`;
+    promptEl.value = "";
+    promptEl.focus();
+  });
+
+  promptEl.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && !event.shiftKey) {
+      event.preventDefault();
+      form.requestSubmit();
+    }
+  });
+</script>
 </body>
-</html>
-nueva IA sin claves
+    </html>
+        
+
