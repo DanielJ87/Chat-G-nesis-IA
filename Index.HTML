@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Génesis IA</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+        body { background: linear-gradient(135deg, #0f172a, #1e293b, #0f172a); min-height: 100vh; color: white; padding-bottom: 80px; }
+        header { padding: 20px; text-align: center; background: rgba(0,0,0,0.3); border-bottom: 1px solid rgba(96, 165, 250, 0.3); }
+        h1 { font-size: 26px; color: #60a5fa; }
+        .subtitulo { font-size: 14px; color: #94a3b8; margin-top: 5px; }
+        
+        #chat { padding: 15px; max-width: 800px; margin: 0 auto; }
+        .mensaje { margin-bottom: 16px; padding: 14px 18px; border-radius: 18px; max-width: 85%; line-height: 1.5; }
+        .usuario { background: #2563eb; margin-left: auto; border-bottom-right-radius: 4px; }
+        .ia { background: rgba(255,255,255,0.08); margin-right: auto; border-bottom-left-radius: 4px; border: 1px solid rgba(96, 165, 250, 0.2); }
+        .cargando { font-style: italic; color: #94a3b8; }
+        
+        .entrada { position: fixed; bottom: 0; left: 0; right: 0; padding: 12px 15px; background: rgba(15, 23, 42, 0.95); border-top: 1px solid rgba(96, 165, 250, 0.2); max-width: 600px; margin: 0 auto; }
+        .caja-entrada { display: flex; gap: 10px; }
+        input { flex: 1; padding: 14px 18px; border: none; border-radius: 25px; font-size: 16px; background: rgba(255,255,255,0.08); color: white; outline: none; }
+        button { padding: 14px 24px; background: linear-gradient(135deg, #60a5fa, #3b82f6); border: none; border-radius: 25px; color: white; font-weight: bold; cursor: pointer; }
+        button:disabled { opacity: 0.5; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>✨ Génesis IA</h1>
+        <p class="subtitulo">Tu asistente inteligente · Conectado a Gemini</p>
+    </header>
+
+    <div id="chat">
+        <div class="mensaje ia">¡Hola! 👋 Soy Génesis. Escribime lo que quieras y te respondo.</div>
+    </div>
+
+    <div class="entrada">
+        <div class="caja-entrada">
+            <input type="text" id="texto" placeholder="Escribí tu mensaje...">
+            <button id="btnEnviar" onclick="enviar()">Enviar</button>
+        </div>
+    </div>
+
+    <script>
+        // 👉 NO pongas tu clave acá. La cargamos de forma segura más adelante
+        const API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent";
+
+        async function enviar() {
+            const texto = document.getElementById('texto').value.trim();
+            if (!texto) return;
+            
+            const chat = document.getElementById('chat');
+            const btn = document.getElementById('btnEnviar');
+            const input = document.getElementById('texto');
+            
+            // Mensaje del usuario
+            chat.innerHTML += `<div class="mensaje usuario">${texto}</div>`;
+            input.value = '';
+            
+            // Cargando
+            const idCargando = 'cargando-' + Date.now();
+            chat.innerHTML += `<div id="${idCargando}" class="mensaje ia cargando">Escribiendo...</div>`;
+            chat.scrollTop = chat.scrollHeight;
+            btn.disabled = true;
+            
+            try {
+                // Leemos la clave desde una entrada del usuario
+                let API_KEY = localStorage.getItem('gemini_api_key');
+                if (!API_KEY) {
+                    API_KEY = prompt('Ingresá tu clave API de Gemini (solo una vez, se guarda en tu dispositivo):');
+                    if (!API_KEY) throw new Error('Sin clave');
+                    localStorage.setItem('gemini_api_key', API_KEY);
+                }
+
+                const respuesta = await fetch(`${API_URL}?key=${API_KEY}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: texto }] }]
+                    })
+                });
+
+                const datos = await respuesta.json();
+                document.getElementById(idCargando).remove();
+                
+                if (datos.candidates && datos.candidates[0]) {
+                    const textoRespuesta = datos.candidates[0].content.parts[0].text;
+                    chat.innerHTML += `<div class="mensaje ia">${textoRespuesta}</div>`;
+                } else {
+                    throw new Error(datos.error?.message || 'Sin respuesta');
+                }
+            } catch (error) {
+                document.getElementById(idCargando).remove();
+                if (error.message !== 'Sin clave') {
+                    chat.innerHTML += `<div class="mensaje ia">⚠️ Error: ${error.message}. Verificá que tu clave de Gemini sea correcta.</div>`;
+                }
+                console.error(error);
+            }
+            
+            chat.scrollTop = chat.scrollHeight;
+            btn.disabled = false;
+        }
+        
+        // Enviar con Enter
+        document.getElementById('texto').addEventListener('keypress', e => {
+            if (e.key === 'Enter') enviar();
+        });
+    </script>
+</body>
+</html>
