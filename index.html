@@ -32,7 +32,7 @@
             padding: 12px 16px;
             border-radius: 18px;
             max-width: 85%;
-            line-height: 1.4;
+            line-height: 1.5;
         }
         .usuario {
             background: #3b82f6;
@@ -79,96 +79,39 @@
             font-size: 16px;
             cursor: pointer;
         }
-        #enviar:active { background: #2563eb; }
-        .clave-modal {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            background: rgba(0,0,0,0.8);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 100;
-            padding: 20px;
-        }
-        .clave-contenido {
-            background: #1e293b;
-            padding: 25px;
-            border-radius: 12px;
-            max-width: 400px;
-            width: 100%;
-            color: white;
-        }
-        .clave-contenido h3 { margin-bottom: 15px; color: #60a5fa; }
-        .clave-contenido input {
-            width: 100%;
-            padding: 12px;
-            margin: 10px 0;
-            border-radius: 6px;
-            border: none;
-            font-size: 14px;
-        }
-        .clave-contenido button {
-            background: #3b82f6;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 15px;
-            margin-top: 10px;
-        }
-        .error {
-            background: rgba(239, 68, 68, 0.2);
-            color: #fca5a5;
-            border: 1px solid #ef4444;
+        #enviar:disabled { background: #475569; cursor: not-allowed; }
+        .carga {
+            text-align: center;
+            padding: 10px;
+            color: #94a3b8;
+            font-size: 13px;
         }
     </style>
 </head>
 <body>
     <header>
         <h1>✨ Génesis IA</h1>
-        <p class="subtitulo">Tu asistente inteligente • Conectado a Gemini</p>
+        <p class="subtitulo">Tu asistente inteligente • Lista para ayudarte</p>
     </header>
 
-    <div id="modal-clave" class="clave-modal">
-        <div class="clave-contenido">
-            <h3>🔑 Ingresá tu clave de Gemini API</h3>
-            <p style="font-size:13px; color:#94a3b8; margin-bottom:10px;">Obtenela gratis en: aistudio.google.com/apikey</p>
-            <input type="password" id="input-clave" placeholder="Pegá tu clave API acá">
-            <br>
-            <button onclick="guardarClave()">Guardar clave</button>
-        </div>
-    </div>
-
+    <div id="carga" class="carga">🔄 Cargando inteligencia... Por favor esperá unos segundos...</div>
     <div id="chat"></div>
 
-    <div id="entrada">
+    <div id="entrada" style="display:none;">
         <input type="text" id="texto" placeholder="Escribí tu mensaje..." onkeypress="if(event.key==='Enter') enviarMensaje()">
         <button id="enviar" onclick="enviarMensaje()">Enviar</button>
     </div>
 
-    <script>
-        let API_KEY = localStorage.getItem('genesis_api_key') || '';
+    <script type="module">
+        import { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2/dist/transformers.min.js';
+        
+        env.allowLocalModels = false;
+        env.useBrowserCache = true;
+
+        let generador = null;
         const chat = document.getElementById('chat');
-        const modal = document.getElementById('modal-clave');
-
-        function guardarClave() {
-            const clave = document.getElementById('input-clave').value.trim();
-            if (clave) {
-                API_KEY = clave;
-                localStorage.setItem('genesis_api_key', clave);
-                modal.style.display = 'none';
-                agregarMensaje('¡Clave guardada con éxito! ✅ ¡Hola! Soy Génesis. Escribime lo que quieras y te respondo.', 'ia');
-            } else {
-                alert('Por favor escribí tu clave API');
-            }
-        }
-
-        if (API_KEY) {
-            modal.style.display = 'none';
-            agregarMensaje('¡Hola! 👋 Soy Génesis. Escribime lo que quieras y te respondo.', 'ia');
-        }
+        const entrada = document.getElementById('entrada');
+        const carga = document.getElementById('carga');
 
         function agregarMensaje(texto, clase) {
             const div = document.createElement('div');
@@ -179,48 +122,52 @@
             return div;
         }
 
-        async function enviarMensaje() {
-            const texto = document.getElementById('texto').value.trim();
-            if (!texto) return;
-            if (!API_KEY) {
-                alert('Primero ingresá tu clave de API');
-                return;
+        async function iniciarIA() {
+            try {
+                generador = await pipeline('text-generation', 'Xenova/distilgpt2', {
+                    max_new_tokens: 150,
+                    temperature: 0.7
+                });
+                
+                carga.style.display = 'none';
+                entrada.style.display = 'flex';
+                agregarMensaje('¡Hola! 👋 Soy Génesis. Estoy lista. Escribime lo que quieras saber.', 'ia');
+            } catch (err) {
+                carga.innerHTML = '⚠️ No se pudo cargar la IA. Revisá tu conexión y recargá la página.';
+                console.error(err);
             }
+        }
+
+        window.enviarMensaje = async function() {
+            const texto = document.getElementById('texto').value.trim();
+            if (!texto || !generador) return;
 
             agregarMensaje(texto, 'usuario');
             document.getElementById('texto').value = '';
             
-            const escribiendo = agregarMensaje('Escribiendo...', 'ia escribiendo');
+            const escribiendo = agregarMensaje('Pensando...', 'ia escribiendo');
+            document.getElementById('enviar').disabled = true;
 
             try {
-                const PROXY = "https://corsproxy.io/?";
-                const URL = PROXY + "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=" + API_KEY;
-
-                const respuesta = await fetch(URL, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        contents: [{ parts: [{ text: texto }] }]
-                    })
+                const resultado = await generador(texto, {
+                    max_new_tokens: 150,
+                    temperature: 0.7,
+                    do_sample: true
                 });
-
-                if (!respuesta.ok) throw new Error("Error de conexión");
-
-                const datos = await respuesta.json();
-                escribiendo.remove();
                 
-                if (datos.candidates && datos.candidates[0]?.content?.parts?.[0]?.text) {
-                    const textoRespuesta = datos.candidates[0].content.parts[0].text;
-                    agregarMensaje(textoRespuesta, 'ia');
-                } else {
-                    throw new Error("No llegó respuesta");
-                }
-            } catch (error) {
                 escribiendo.remove();
-                console.error(error);
-                agregarMensaje(`⚠️ Error: ${error.message}. Verificá que tu clave API sea correcta y que tengas buena conexión.`, 'ia error');
+                agregarMensaje(resultado[0].generated_text, 'ia');
+            } catch (err) {
+                escribiendo.remove();
+                agregarMensaje('Lo siento, tuve un problema al pensar. Intentá de nuevo.', 'ia');
+                console.error(err);
             }
+            
+            document.getElementById('enviar').disabled = false;
         }
+
+        iniciarIA();
     </script>
 </body>
-    </html>
+</html>
+nueva IA sin claves
