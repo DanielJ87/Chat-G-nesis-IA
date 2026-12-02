@@ -65,7 +65,12 @@ function cleanPrompt(value, max = 1200) {
 async function callInteractions(model, input, responseFormat) {
   const body = { model, input };
 
-  if (responseFormat) {
+  response_format: {
+  type: "image",
+  mime_type: "image/jpeg",
+  aspect_ratio: "1:1",
+  image_size: "1K"
+  }
     body.response_format = responseFormat;
   }
 
