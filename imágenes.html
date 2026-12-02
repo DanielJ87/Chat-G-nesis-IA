@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Génesis IA — Imágenes y Stickers</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+        body {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            min-height: 100vh;
+            color: white;
+            padding-bottom: 40px;
+        }
+
+        header {
+            padding: 25px 20px;
+            text-align: center;
+        }
+
+        h1 { font-size: 26px; color: #8b5cf6; margin-bottom: 5px; }
+        .subtitulo { font-size: 14px; color: #94a3b8; }
+
+        .navegacion {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 0 15px 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            background: rgba(255,255,255,0.05);
+            border: none;
+            color: #94a3b8;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .tab.activo {
+            background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+            color: white;
+        }
+
+        .contenedor {
+            max-width: 550px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .seccion { display: none; }
+        .seccion.visible { display: block; }
+
+        .caja {
+            background: rgba(30, 41, 59, 0.6);
+            border-radius: 16px;
+            padding: 22px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(139, 92, 246, 0.15);
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            color: #cbd5e1;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        textarea, input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            background: rgba(15, 23, 42, 0.5);
+            color: white;
+            font-size: 15px;
+            outline: none;
+        }
+
+        textarea { min-height: 90px; resize: vertical; }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: transform 0.2s ease;
+        }
+
+        button:active { transform: scale(0.98); }
+        button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        .resultado {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .imagen-generada {
+            max-width: 100%;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .boton-descarga {
+            display: inline-block;
+            padding: 10px 24px;
+            background: #10b981;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            margin-top: 8px;
+        }
+
+        .opciones {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .opcion label { font-size: 13px; }
+
+        .cargando {
+            color: #8b5cf6;
+            padding: 15px;
+            font-style: italic;
+        }
+
+        .sugerencias {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .sugerencia {
+            padding: 6px 12px;
+            background: rgba(139, 92, 246, 0.15);
+            color: #c4b5fd;
+            border-radius: 15px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .sugerencia:hover { background: rgba(139, 92, 246, 0.3); }
+
+        .info {
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 10px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>✨ Génesis IA — Creador de Imágenes</h1>
+        <p class="subtitulo">Generá imágenes y stickers con solo describirlas</p>
+    </header>
+
+    <div class="navegacion">
+        <button class="tab activo" onclick="cambiarPestaña('imagenes')">🖼️ Imágenes</button>
+        <button class="tab" onclick="cambiarPestaña('stickers')">✨ Stickers</button>
+    </div>
+
+    <div class="contenedor">
+
+        <!-- === SECCIÓN: GENERAR IMÁGENES === -->
+        <div id="seccion-imagenes" class="seccion visible">
+            <div class="caja">
+                <label>📝 Describí la imagen que querés crear:</label>
+                <textarea id="descripcion-imagen" placeholder="Ej: Un gato astronauta en el espacio, colores brillantes, estilo de dibujo..."></textarea>
+                
+                <div class="sugerencias">
+                    <span class="sugerencia" onclick="ponerTexto('Un paisaje hermoso con montañas y un río al atardecer')">🌄 Paisaje</span>
+                    <span class="sugerencia" onclick="ponerTexto('Un gato tierno con ojos grandes, colores suaves, estilo caricatura')">🐱 Animal</span>
+                    <span class="sugerencia" onclick="ponerTexto('Una ciudad futurista con luces brillantes y naves voladoras')">🏙️ Futuro</span>
+                    <span class="sugerencia" onclick="ponerTexto('Una flor mágica brillando en la oscuridad, colores morado y azul')">🌸 Fantasía</span>
+                </div>
+
+                <div class="opciones">
+                    <div>
+                        <label>Estilo:</label>
+                        <select id="estilo-imagen">
+                            <option value="realista">Realista</option>
+                            <option value="dibujo">Dibujo / Caricatura</option>
+                            <option value="arte">Arte / Pintura</option>
+                            <option value="anime">Anime</option>
+                            <option value="minimalista">Minimalista</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Tamaño:</label>
+                        <select id="tamano-imagen">
+                            <option value="cuadrada">Cuadrada</option>
+                            <option value="vertical">Vertical</option>
+                            <option value="horizontal">Horizontal</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button onclick="generarImagen()">🖼️ Generar Imagen</button>
+
+                <div id="resultado-imagen" class="resultado"></div>
+            </div>
+        </div>
+
+        <!-- === SECCIÓN: GENERAR STICKERS === -->
+        <div id="seccion-stickers" class="seccion">
+            <div class="caja">
+                <label>✨ Describí tu sticker:</label>
+                <textarea id="descripcion-sticker" placeholder="Ej: Un corazón sonriente y feliz, colores vivos, contorno blanco..."></textarea>
+                
+                <div class="sugerencias">
+                    <span class="sugerencia" onclick="ponerTextoSticker('Cara feliz sonriendo, contorno blanco, colores brillantes')">😊 Feliz</span>
+                    <span class="sugerencia" onclick="ponerTextoSticker('Corazón rojo con alas, estilo tierno, contorno blanco')">❤️ Amor</span>
+                    <span class="sugerencia" onclick="ponerTextoSticker('Estrella brillante sonriendo, contorno blanco, colores dorado')">⭐ Estrella</span>
+                    <span class="sugerencia" onclick="ponerTextoSticker('Café caliente con cara amable, contorno blanco, estilo kawaii')">☕ Café</span>
+                </div>
+
+                <div class="opciones">
+                    <div>
+                        <label>Estilo de sticker:</label>
+                        <select id="estilo-sticker">
+                            <option value="kawaii">Kawaii / Tierno</option>
+                            <option value="divertido">Divertido</option>
+                            <option value="minimalista">Simple</option>
+                            <option value="emoji">Estilo Emoji</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Fondo:</label>
+                        <select id="fondo-sticker">
+                            <option value="transparente">Transparente ✅</option>
+                            <option value="blanco">Blanco</option>
+                            <option value="redondo">Círculo de color</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button onclick="generarSticker()">✨ Crear Sticker</button>
+
+                <div id="resultado-sticker" class="resultado"></div>
+
+                <p class="info">💡 Para WhatsApp: descargá y enviá como imagen. Para usarlo como sticker permanente, necesitás una app gratuita como "Sticker Maker" de la Play Store.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // === CAMBIAR ENTRE PESTAÑAS ===
+        function cambiarPestaña(nombre) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('activo'));
+            document.querySelectorAll('.seccion').forEach(s => s.classList.remove('visible'));
+            
+            event.target.classList.add('activo');
+            document.getElementById(`seccion-${nombre}`).classList.add('visible');
+        }
+
+        // === SUGERENCIAS RÁPIDAS ===
+        function ponerTexto(texto) {
+            document.getElementById('descripcion-imagen').value = texto;
+        }
+        function ponerTextoSticker(texto) {
+            document.getElementById('descripcion-sticker').value = texto;
+        }
+
+        // === GENERAR IMAGEN ===
+        async function generarImagen() {
+            const descripcion = document.getElementById('descripcion-imagen').value.trim();
+            const estilo = document.getElementById('estilo-imagen').value;
+            const resultado = document.getElementById('resultado-imagen');
+            const boton = event.target;
+
+            if (!descripcion) {
+                resultado.innerHTML = '<p style="color:#fca5a5">⚠️ Escribí una descripción primero</p>';
+                return;
+            }
+
+            boton.disabled = true;
+            resultado.innerHTML = '<p class="cargando">🎨 Creando tu imagen... Esperá unos segundos...</p>';
+
+            try {
+                const promptCompleto = `${descripcion}, estilo: ${estilo}, alta calidad, detallado`;
+                const urlImagen = `https://image.pollinations.ai/prompt/${encodeURIComponent(promptCompleto)}?width=800&height=600&nologo=true`;
+
+                resultado.innerHTML = `
+                    <img src="${urlImagen}" alt="Imagen generada" class="imagen-generada" loading="lazy">
+                    <br>
+                    <a href="${urlImagen}" target="_blank" class="boton-descarga" download="genesis-imagen.jpg">📥 Descargar Imagen</a>
+                `;
+            } catch (error) {
+                resultado.innerHTML = '<p style="color:#fca5a5">⚠️ No se pudo generar. Intentá de nuevo.</p>';
+            }
+
+            boton.disabled = false;
+        }
+
+        // === GENERAR STICKER ===
+        async function generarSticker() {
+            const descripcion = document.getElementById('descripcion-sticker').value.trim();
+            const estilo = document.getElementById('estilo-sticker').value;
+            const fondo = document.getElementById('fondo-sticker').value;
+            const resultado = document.getElementById('resultado-sticker');
+            const boton = event.target;
+
+            if (!descripcion) {
+                resultado.innerHTML = '<p style="color:#fca5a5">⚠️ Escribí una descripción primero</p>';
+                return;
+            }
+
+            boton.disabled = true;
+            resultado.innerHTML = '<p class="cargando">✨ Diseñando tu sticker... Esperá unos segundos...</p>';
+
+            try {
+                let promptCompleto = `${descripcion}, estilo ${estilo}, dibujo simple, colores vivos, contorno grueso blanco, sin sombras`;
+                
+                if (fondo === 'transparente') {
+                    promptCompleto += ', fondo transparente';
+                } else if (fondo === 'blanco') {
+                    promptCompleto += ', fondo blanco limpio';
+                } else if (fondo === 'redondo') {
+                    promptCompleto += ', dentro de un círculo de color pastel, fondo gris muy suave';
+                }
+
+                const urlImagen = `https://image.pollinations.ai/prompt/${encodeURIComponent(promptCompleto)}?width=512&height=512&nologo=true`;
+
+                resultado.innerHTML = `
+                    <img src="${urlImagen}" alt="Sticker generado" class="imagen-generada" loading="lazy" style="max-width: 280px;">
+                    <br>
+                    <a href="${urlImagen}" target="_blank" class="boton-descarga" download="genesis-sticker.png">📥 Descargar Sticker</a>
+                `;
+            } catch (error) {
+                resultado.innerHTML = '<p style="color:#fca5a5">⚠️ No se pudo generar. Intentá de nuevo.</p>';
+            }
+
+            boton.disabled = false;
+        }
+    </script>
+
+</body>
+  </html>
+  
