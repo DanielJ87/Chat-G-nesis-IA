@@ -1,6 +1,6 @@
 
 import express from "express";
-import { GoogleGenAI } from "@google/genai";
+
 
 const app = express();
 const PORT = process.env.PORT || 10000;
