@@ -98,7 +98,7 @@ const API_URL = "https://chat-g-nesis-ia-5.onrender.com/api/chat";
     const message = promptEl.value.trim();
     if (!message || busy) return;
 
-    if (API_URL.includes("TU-SERVIDOR.com")) {
+    const API_URL = "https://chat-g-nesis-ia-5.onrender.com/api/chat";
       addMessage("Todavía falta conectar el servidor. Primero hay que publicar el servidor seguro y pegar aquí su dirección HTTPS.", "bot");
       return;
     }
