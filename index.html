@@ -1,626 +1,248 @@
 
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#111426">
 <title>GENESIS IA</title>
-
 <style>
-:root {
-  --bg:#0e1020;
-  --panel:#191c33;
-  --line:#343957;
-  --text:#f7f7ff;
-  --muted:#b5b8d2;
-  --accent:#9b8cff;
-  --accent2:#6d5ce7;
-}
-
-* { box-sizing:border-box; }
-
-body {
-  margin:0;
-  background:radial-gradient(circle at top,#242044 0,#0e1020 55%);
-  color:var(--text);
-  font-family:Arial,sans-serif;
-  min-height:100vh;
-}
-
-header {
-  padding:20px 16px 14px;
-  text-align:center;
-  background:#17182d;
-  border-bottom:1px solid var(--line);
-  position:sticky;
-  top:0;
-  z-index:5;
-}
-
-h1 {
-  margin:0;
-  color:#b6aaff;
-  letter-spacing:1px;
-  font-size:26px;
-}
-
-header p {
-  margin:7px 0;
-  color:var(--muted);
-  font-size:14px;
-}
-
-#dateLine {
-  font-size:12px;
-  color:#a8a9c6;
-}
-
-main {
-  width:min(100%,950px);
-  margin:0 auto;
-  padding:16px;
-}
-
-.tabs {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:8px;
-  margin-bottom:14px;
-}
-
-.tab {
-  border:1px solid var(--line);
-  border-radius:13px;
-  padding:12px 5px;
-  background:var(--panel);
-  color:var(--muted);
-  font-weight:bold;
-}
-
-.tab.active {
-  background:var(--accent2);
-  color:white;
-  border-color:var(--accent);
-}
-
-.panel {
-  display:none;
-  background:rgba(25,28,51,.96);
-  border:1px solid var(--line);
-  border-radius:18px;
-  padding:16px;
-  min-height:420px;
-}
-
-.panel.active { display:block; }
-
-.panel h2 {
-  margin:0 0 7px;
-  font-size:21px;
-}
-
-.hint {
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.5;
-  margin:0 0 15px;
-}
-
-textarea,input,select {
-  width:100%;
-  border:1px solid #484d70;
-  background:#101328;
-  color:white;
-  border-radius:12px;
-  padding:13px;
-  font:16px Arial;
-  outline:none;
-}
-
-textarea {
-  min-height:105px;
-  resize:vertical;
-}
-
-button,.download {
-  cursor:pointer;
-  border:0;
-  border-radius:12px;
-  background:var(--accent2);
-  color:white;
-  font-weight:bold;
-  padding:12px 16px;
-  font-size:15px;
-  text-decoration:none;
-  display:inline-block;
-}
-
-button:disabled {
-  opacity:.55;
-  cursor:wait;
-}
-
-.secondary { background:#353956; }
-
-.actions {
-  display:flex;
-  gap:9px;
-  flex-wrap:wrap;
-  margin-top:12px;
-}
-
-#messages {
-  height:330px;
-  overflow:auto;
-  padding:6px 2px;
-  margin-bottom:10px;
-}
-
-.msg {
-  padding:12px 14px;
-  border-radius:14px;
-  margin:9px 0;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-  line-height:1.5;
-}
-
-.user {
-  background:#39345f;
-  margin-left:9%;
-}
-
-.bot {
-  background:#252a45;
-  margin-right:9%;
-}
-
-#chatForm {
-  display:flex;
-  gap:8px;
-  align-items:stretch;
-}
-
-#chatInput {
-  min-height:52px;
-  max-height:130px;
-  flex:1;
-}
-
-.output { margin-top:16px; }
-
-.output img {
-  display:block;
-  max-width:100%;
-  max-height:520px;
-  object-fit:contain;
-  border-radius:14px;
-  border:1px solid var(--line);
-  margin:12px auto;
-  background:#fff;
-}
-
-audio {
-  width:100%;
-  margin-top:14px;
-}
-
-.status {
-  margin-top:12px;
-  color:#c8c4ff;
-  white-space:pre-wrap;
-  font-size:14px;
-}
-
-.error { color:#ffaaaa; }
-
-footer {
-  text-align:center;
-  color:#777d9d;
-  font-size:12px;
-  padding:20px;
-}
-
-.small {
-  font-size:12px;
-  color:var(--muted);
-}
-
-@media(max-width:520px) {
-  header { padding:15px 10px 12px; }
-  h1 { font-size:23px; }
-  main { padding:10px; }
-  .tabs { grid-template-columns:repeat(2,1fr); }
-  .panel { padding:13px; min-height:400px; }
-  #chatForm { flex-direction:column; }
-  #messages { height:300px; }
-}
+:root{--bg:#0e1020;--panel:#191c33;--panel2:#222642;--line:#343957;--text:#f7f7ff;--muted:#b5b8d2;--accent:#9b8cff;--accent2:#6d5ce7}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#242044 0,#0e1020 55%);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
+header{padding:17px 14px 13px;text-align:center;background:#17182d;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+h1{margin:0;color:#b6aaff;letter-spacing:1px;font-size:25px}header p{margin:6px 0;color:var(--muted);font-size:14px}#dateLine{font-size:12px;color:#a8a9c6}
+main{width:min(100%,980px);margin:0 auto;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.tab{border:1px solid var(--line);border-radius:13px;padding:12px 5px;background:var(--panel);color:var(--muted);font-weight:bold}
+.tab.active{background:var(--accent2);color:white;border-color:var(--accent)}
+.panel{display:none;background:rgba(25,28,51,.96);border:1px solid var(--line);border-radius:18px;padding:15px;min-height:420px}
+.panel.active{display:block}.panel h2{margin:0 0 7px;font-size:21px}.hint{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 14px}
+textarea,input,select{width:100%;border:1px solid #484d70;background:#101328;color:white;border-radius:12px;padding:13px;font:16px Arial;outline:none}
+textarea{min-height:105px;resize:vertical}
+button,.download{cursor:pointer;border:0;border-radius:12px;background:var(--accent2);color:white;font-weight:bold;padding:12px 15px;font-size:15px;text-decoration:none;display:inline-block}
+button:disabled{opacity:.55;cursor:wait}.secondary{background:#353956}.danger{background:#733c58}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+#messages{height:340px;overflow:auto;padding:6px 2px;margin-bottom:10px}
+.msg{padding:12px 14px;border-radius:14px;margin:9px 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+.user{background:#39345f;margin-left:9%}.bot{background:#252a45;margin-right:9%}
+#chatForm{display:flex;gap:8px;align-items:stretch}#chatInput{min-height:52px;max-height:140px;flex:1}
+.output{margin-top:15px}.output img{display:block;max-width:100%;max-height:520px;object-fit:contain;border-radius:14px;border:1px solid var(--line);margin:12px auto;background:#fff}
+audio{width:100%;margin-top:14px}.status{margin-top:11px;color:#c8c4ff;white-space:pre-wrap;font-size:14px}.error{color:#ffaaaa}
+footer{text-align:center;color:#777d9d;font-size:12px;padding:18px}
+.small{font-size:12px;color:var(--muted)}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1;min-width:0}
+#historyPanel{display:none;background:#11152b;border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0}
+.historyItem{display:flex;gap:8px;align-items:center;margin:6px 0}.historyItem button:first-child{flex:1;text-align:left;background:#292d49;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:540px){header{padding:14px 9px 11px}h1{font-size:23px}main{padding:9px}.tabs{grid-template-columns:repeat(2,1fr)}.panel{padding:12px;min-height:400px}#chatForm{flex-direction:column}#messages{height:300px}.row>*{flex-basis:100%}}
 </style>
 </head>
-
 <body>
-
 <header>
   <h1>✧ GENESIS IA</h1>
   <p>Tu asistente personal creativo</p>
-  <div id="dateLine">Consultando fecha y hora…</div>
+  <div id="dateLine">Iniciando…</div>
 </header>
-
 <main>
+  <nav class="tabs" aria-label="Herramientas">
+    <button class="tab active" data-tab="chat">💬 Chat</button>
+    <button class="tab" data-tab="image">🖼️ Imágenes</button>
+    <button class="tab" data-tab="sticker">✨ Stickers</button>
+    <button class="tab" data-tab="music">🎵 Música</button>
+  </nav>
 
-<nav class="tabs" aria-label="Herramientas">
-  <button class="tab active" data-tab="chat">💬 Chat</button>
-  <button class="tab" data-tab="image">🖼️ Imágenes</button>
-  <button class="tab" data-tab="sticker">✨ Stickers</button>
-  <button class="tab" data-tab="music">🎵 Música</button>
-</nav>
+  <section class="panel active" id="panel-chat">
+    <h2>Chat inteligente</h2>
+    <p class="hint">Tus conversaciones se guardan en este dispositivo para que puedas retomarlas más tarde.</p>
+    <div class="actions" style="margin:0 0 8px">
+      <button class="secondary" id="newChat" type="button">＋ Nuevo chat</button>
+      <button class="secondary" id="toggleHistory" type="button">📚 Mis conversaciones</button>
+      <button class="secondary" id="exportChat" type="button">⬇ Exportar</button>
+    </div>
+    <div id="historyPanel"></div>
+    <div id="messages" aria-live="polite"></div>
+    <form id="chatForm">
+      <textarea id="chatInput" placeholder="Escribí tu mensaje… (Enter para enviar)" required></textarea>
+      <button id="sendButton" type="submit">Enviar</button>
+    </form>
+    <div class="status" id="chatStatus" aria-live="polite"></div>
+    <p class="small">El historial se conserva en el almacenamiento del navegador de este dispositivo. Para no perderlo, usá Exportar como copia de seguridad.</p>
+  </section>
 
-<section class="panel active" id="panel-chat">
-  <h2>Chat inteligente</h2>
-  <p class="hint">Conversá con Génesis IA. Tus mensajes recientes se guardan en este dispositivo.</p>
+  <section class="panel" id="panel-image">
+    <h2>Crear imágenes</h2>
+    <p class="hint">Describí la imagen que querés generar: realista, artística, paisajes, personajes y más.</p>
+    <textarea id="imagePrompt" placeholder="Ej.: Un paisaje fantástico al atardecer, estilo cinematográfico…"></textarea>
+    <div class="actions"><button id="makeImage" type="button">Generar imagen</button></div>
+    <div class="status" id="imageStatus" aria-live="polite"></div><div class="output" id="imageOutput"></div>
+  </section>
 
-  <div class="actions" style="margin:0 0 8px">
-    <button class="secondary" id="newChat">Nuevo chat</button>
-  </div>
+  <section class="panel" id="panel-sticker">
+    <h2>Crear stickers</h2>
+    <p class="hint">Creá personajes y pegatinas originales con contorno blanco. La transparencia depende del modelo de generación.</p>
+    <textarea id="stickerPrompt" placeholder="Ej.: Un gatito feliz saludando, estilo caricatura…"></textarea>
+    <div class="actions"><button id="makeSticker" type="button">Crear sticker</button></div>
+    <div class="status" id="stickerStatus" aria-live="polite"></div><div class="output" id="stickerOutput"></div>
+  </section>
 
-  <div id="messages">
-    <div class="msg bot">¡Hola! Soy Génesis IA. ¿Qué te gustaría hacer hoy?</div>
-  </div>
-
-  <form id="chatForm">
-    <textarea id="chatInput" placeholder="Escribí tu mensaje…" required></textarea>
-    <button id="sendButton" type="submit">Enviar</button>
-  </form>
-
-  <div class="status" id="chatStatus" aria-live="polite"></div>
-</section>
-
-<section class="panel" id="panel-image">
-  <h2>Crear imágenes</h2>
-  <p class="hint">Describí la imagen que querés generar.</p>
-
-  <textarea id="imagePrompt" placeholder="Ej.: Un paisaje fantástico al atardecer, estilo cinematográfico…"></textarea>
-
-  <div class="actions">
-    <button id="makeImage">Generar imagen</button>
-  </div>
-
-  <div class="status" id="imageStatus" aria-live="polite"></div>
-  <div class="output" id="imageOutput"></div>
-</section>
-
-<section class="panel" id="panel-sticker">
-  <h2>Crear stickers</h2>
-  <p class="hint">Creá personajes y pegatinas originales con contorno blanco. La transparencia no está garantizada por el modelo.</p>
-
-  <textarea id="stickerPrompt" placeholder="Ej.: Un gatito feliz saludando, estilo caricatura…"></textarea>
-
-  <div class="actions">
-    <button id="makeSticker">Crear sticker</button>
-  </div>
-
-  <div class="status" id="stickerStatus" aria-live="polite"></div>
-  <div class="output" id="stickerOutput"></div>
-</section>
-
-<section class="panel" id="panel-music">
-  <h2>Crear música</h2>
-  <p class="hint">Generá canciones con voz y letra original o piezas instrumentales.</p>
-
-  <label class="small" for="musicMode">Tipo de creación</label>
-
-  <select id="musicMode">
-    <option value="song">Canción completa con voz y letra</option>
-    <option value="instrumental">Música instrumental</option>
-  </select>
-
-  <div style="height:10px"></div>
-
-  <label class="small" for="musicStyle">Estilo musical</label>
-
-  <input id="musicStyle" placeholder="Ej.: pop, rock, cumbia, folklore, electrónica…">
-
-  <div style="height:10px"></div>
-
-  <textarea id="musicPrompt" placeholder="Contá de qué querés que trate la canción o cómo debe sonar…"></textarea>
-
-  <div class="actions">
-    <button id="makeMusic">Generar música</button>
-  </div>
-
-  <div class="status" id="musicStatus" aria-live="polite"></div>
-  <div class="output" id="musicOutput"></div>
-</section>
-
+  <section class="panel" id="panel-music">
+    <h2>Crear música</h2>
+    <p class="hint">Generá canciones con voz y letra original o piezas completamente instrumentales.</p>
+    <label class="small" for="musicMode">Tipo de creación</label>
+    <select id="musicMode"><option value="song">Canción completa con voz y letra</option><option value="instrumental">Música instrumental</option></select>
+    <div style="height:10px"></div>
+    <label class="small" for="musicStyle">Estilo musical</label>
+    <input id="musicStyle" placeholder="Ej.: pop, rock, cumbia, folklore, electrónica…">
+    <div style="height:10px"></div>
+    <textarea id="musicPrompt" placeholder="Contá de qué querés que trate la canción o cómo debe sonar…"></textarea>
+    <div class="actions"><button id="makeMusic" type="button">Generar música</button></div>
+    <div class="status" id="musicStatus" aria-live="polite"></div><div class="output" id="musicOutput"></div>
+  </section>
 </main>
-
-<footer>
-  GENESIS IA · Las generaciones pueden tener límites y costos según tu cuenta de Google AI.
-</footer>
+<footer>GENESIS IA · Las funciones disponibles dependen de la configuración y los límites del servidor.</footer>
 
 <script>
-const API = "";
-
+"use strict";
+// Usa el mismo dominio donde está publicado el servidor de GENESIS IA.
+// No coloques claves privadas/API en este archivo.
+const API_BASE = "";
 const $ = id => document.getElementById(id);
+const STORAGE_KEY = "genesisConversationsV2";
+let conversations = [];
+let activeId = null;
+let busy = false;
 
-let history = [];
-
-try {
-  history = JSON.parse(localStorage.getItem("genesisChatHistory") || "[]");
-  if (!Array.isArray(history)) history = [];
-} catch {
-  history = [];
+function uid(){ return Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,9); }
+function safeRead(){
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    return Array.isArray(raw) ? raw.filter(c => c && Array.isArray(c.messages)) : [];
+  } catch { return []; }
 }
-
-function setStatus(id,text,isError=false) {
-  const el = $(id);
-  el.textContent = text;
-  el.classList.toggle("error",isError);
+conversations = safeRead();
+function persist(){
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(conversations)); }
+  catch { setStatus("chatStatus","No hay espacio disponible para guardar el historial. Exportá una copia y eliminá conversaciones antiguas.",true); }
 }
-
-function showTab(name) {
-  document.querySelectorAll(".tab").forEach(b =>
-    b.classList.toggle("active",b.dataset.tab===name)
-  );
-
-  document.querySelectorAll(".panel").forEach(p =>
-    p.classList.toggle("active",p.id==="panel-"+name)
-  );
+function current(){ return conversations.find(c => c.id === activeId); }
+function setStatus(id, message, error=false){
+  const el=$(id); el.textContent=message; el.classList.toggle("error",error);
 }
+function showTab(name){
+  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id==="panel-"+name));
+}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
 
-document.querySelectorAll(".tab").forEach(b =>
-  b.addEventListener("click",()=>showTab(b.dataset.tab))
-);
-
-function renderHistory() {
-  const box = $("messages");
-  box.innerHTML = "";
-
-  if (!history.length) {
-    const welcome = document.createElement("div");
-    welcome.className = "msg bot";
-    welcome.textContent = "¡Hola! Soy Génesis IA. ¿Qué te gustaría hacer hoy?";
-    box.appendChild(welcome);
-  } else {
-    history.forEach(m => {
-      addMessage(m.content,m.role==="user"?"user":"bot");
-    });
+function createConversation(){
+  const c={id:uid(),title:"Nueva conversación",updatedAt:new Date().toISOString(),messages:[]};
+  conversations.unshift(c); activeId=c.id; persist(); renderHistory(); renderMessages();
+}
+function ensureConversation(){ if(!current()) createConversation(); }
+function renderMessages(){
+  const box=$("messages"); box.replaceChildren();
+  const c=current();
+  if(!c || !c.messages.length){
+    const welcome=document.createElement("div"); welcome.className="msg bot";
+    welcome.textContent="¡Hola! Soy Génesis IA. ¿Qué te gustaría hacer hoy?";
+    box.appendChild(welcome); return;
   }
-
-  box.scrollTop = box.scrollHeight;
+  c.messages.forEach(m=>{
+    const div=document.createElement("div");
+    div.className="msg "+(m.role==="user"?"user":"bot");
+    div.textContent=m.content; box.appendChild(div);
+  });
+  box.scrollTop=box.scrollHeight;
 }
-
-function addMessage(text,who) {
-  const box = $("messages");
-  const div = document.createElement("div");
-
-  div.className = "msg "+who;
-  div.textContent = text;
-
-  box.appendChild(div);
-  box.scrollTop = box.scrollHeight;
+function renderHistory(){
+  const panel=$("historyPanel"); panel.replaceChildren();
+  if(!conversations.length){ panel.textContent="Todavía no tenés conversaciones guardadas."; return; }
+  conversations.forEach(c=>{
+    const line=document.createElement("div"); line.className="historyItem";
+    const open=document.createElement("button"); open.type="button"; open.textContent=c.title||"Conversación";
+    open.addEventListener("click",()=>{activeId=c.id;panel.style.display="none";renderMessages();setStatus("chatStatus","Conversación recuperada.");});
+    const del=document.createElement("button"); del.type="button"; del.className="danger"; del.textContent="Borrar";
+    del.addEventListener("click",()=>{
+      if(!confirm("¿Borrar esta conversación de este dispositivo?")) return;
+      conversations=conversations.filter(x=>x.id!==c.id);
+      if(activeId===c.id) activeId=conversations[0]?.id||null;
+      persist();renderHistory();renderMessages();
+    });
+    line.append(open,del);panel.appendChild(line);
+  });
 }
-
-renderHistory();
-
-$("newChat").addEventListener("click",()=>{
-  history=[];
-  localStorage.removeItem("genesisChatHistory");
-  renderHistory();
-  setStatus("chatStatus","");
+function addLocalMessage(role,content){
+  ensureConversation(); const c=current();
+  c.messages.push({role,content:String(content),at:new Date().toISOString()});
+  if(role==="user" && c.title==="Nueva conversación") c.title=String(content).slice(0, 42) || "Conversación";
+  c.updatedAt=new Date().toISOString(); persist(); renderMessages(); renderHistory();
+}
+$("newChat").addEventListener("click",()=>{createConversation();setStatus("chatStatus","Nueva conversación lista.");});
+$("toggleHistory").addEventListener("click",()=>{
+  const p=$("historyPanel"); p.style.display=p.style.display==="block"?"none":"block";renderHistory();
 });
+$("exportChat").addEventListener("click",()=>{
+  const blob=new Blob([JSON.stringify({app:"GENESIS IA",version:2,exportedAt:new Date().toISOString(),conversations},null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="genesis-ia-conversaciones.json";a.click();URL.revokeObjectURL(url);
+});
+if(conversations.length){activeId=conversations[0].id;}else{createConversation();}
+renderHistory();renderMessages();
 
 $("chatForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-
-  const message=$("chatInput").value.trim();
-  if(!message)return;
-
-  history.push({role:"user",content:message});
-  addMessage(message,"user");
-
-  $("chatInput").value="";
-  $("sendButton").disabled=true;
-  $("sendButton").textContent="Pensando…";
-
+  e.preventDefault();if(busy)return;
+  const message=$("chatInput").value.trim();if(!message)return;
+  ensureConversation();addLocalMessage("user",message);$("chatInput").value="";
+  const c=current();busy=true;$("sendButton").disabled=true;$("sendButton").textContent="Pensando…";
   setStatus("chatStatus","GENESIS IA está preparando una respuesta…");
-
-  try {
-    const r=await fetch(API+"/api/chat",{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({messages:history})
-    });
-
-    const data=await r.json();
-
-    if(!r.ok)throw new Error(data.error||"Error del servidor");
-    if(typeof data.reply!=="string")throw new Error("El servidor no devolvió una respuesta válida.");
-
-    history.push({role:"assistant",content:data.reply});
-
-    localStorage.setItem(
-      "genesisChatHistory",
-      JSON.stringify(history.slice(-40))
-    );
-
-    addMessage(data.reply,"bot");
-    setStatus("chatStatus","");
-
-  } catch(err) {
-    history.pop();
-    setStatus("chatStatus","No se pudo responder: "+err.message,true);
-  } finally {
-    $("sendButton").disabled=false;
-    $("sendButton").textContent="Enviar";
-  }
+  try{
+    const payload={messages:c.messages.map(m=>({role:m.role==="assistant"?"assistant":"user",content:m.content}))};
+    const response=await fetch(API_BASE+"/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(data.error||"Error del servidor ("+response.status+").");
+    if(typeof data.reply!=="string"||!data.reply.trim())throw new Error("El servidor no devolvió una respuesta válida.");
+    addLocalMessage("assistant",data.reply);setStatus("chatStatus","");
+  }catch(err){setStatus("chatStatus","No se pudo responder: "+err.message,true);}
+  finally{busy=false;$("sendButton").disabled=false;$("sendButton").textContent="Enviar";}
 });
 
-async function generateImageLike(endpoint,promptId,buttonId,statusId,outputId,filename) {
-
-  const prompt=$(promptId).value.trim();
-
-  if(!prompt) {
-    setStatus(statusId,"Escribí una descripción primero.",true);
-    return;
-  }
-
-  const button=$(buttonId);
-
-  button.disabled=true;
-  button.textContent="Generando…";
-
-  $(outputId).innerHTML="";
-
+async function generateImageLike(endpoint,promptId,buttonId,statusId,outputId,filename){
+  const prompt=$(promptId).value.trim();if(!prompt){setStatus(statusId,"Escribí una descripción primero.",true);return;}
+  const button=$(buttonId);button.disabled=true;button.textContent="Generando…";$(outputId).replaceChildren();
   setStatus(statusId,"La generación puede tardar un poco. No cierres esta pantalla.");
-
-  try {
-    const r=await fetch(API+endpoint,{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({prompt})
-    });
-
-    const data=await r.json();
-
-    if(!r.ok)throw new Error(data.error||"Error de generación");
+  try{
+    const r=await fetch(API_BASE+endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt})});
+    const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.error||"Error de generación ("+r.status+").");
     if(!data.image)throw new Error("El servidor no devolvió una imagen.");
-
     const url=`data:${data.mimeType||"image/png"};base64,${data.image}`;
-
-    const img=document.createElement("img");
-    img.src=url;
-    img.alt=prompt;
-
-    const link=document.createElement("a");
-    link.className="download";
-    link.href=url;
-    link.download=filename;
-    link.textContent="Descargar imagen";
-
-    $(outputId).append(img,link);
-
-    setStatus(statusId,"¡Listo! Tu creación está preparada.");
-
-  } catch(err) {
-    setStatus(statusId,err.message,true);
-  } finally {
-    button.disabled=false;
-    button.textContent=buttonId==="makeSticker"?"Crear sticker":"Generar imagen";
-  }
+    const img=document.createElement("img");img.src=url;img.alt=prompt;
+    const link=document.createElement("a");link.className="download";link.href=url;link.download=filename;link.textContent="Descargar imagen";
+    $(outputId).append(img,link);setStatus(statusId,"¡Listo! Tu creación está preparada.");
+  }catch(err){setStatus(statusId,err.message,true);}
+  finally{button.disabled=false;button.textContent=buttonId==="makeSticker"?"Crear sticker":"Generar imagen";}
 }
-
-$("makeImage").addEventListener("click",()=>{
-  generateImageLike(
-    "/api/generate-image",
-    "imagePrompt",
-    "makeImage",
-    "imageStatus",
-    "imageOutput",
-    "genesis-imagen.png"
-  );
-});
-
-$("makeSticker").addEventListener("click",()=>{
-  generateImageLike(
-    "/api/generate-sticker",
-    "stickerPrompt",
-    "makeSticker",
-    "stickerStatus",
-    "stickerOutput",
-    "genesis-sticker.png"
-  );
-});
+$("makeImage").addEventListener("click",()=>generateImageLike("/api/generate-image","imagePrompt","makeImage","imageStatus","imageOutput","genesis-imagen.png"));
+$("makeSticker").addEventListener("click",()=>generateImageLike("/api/generate-sticker","stickerPrompt","makeSticker","stickerStatus","stickerOutput","genesis-sticker.png"));
 
 $("makeMusic").addEventListener("click",async()=>{
-
-  const prompt=$("musicPrompt").value.trim();
-
-  if(!prompt) {
-    setStatus("musicStatus","Describí la música que querés crear.",true);
-    return;
-  }
-
-  const button=$("makeMusic");
-
-  button.disabled=true;
-  button.textContent="Componiendo…";
-
-  $("musicOutput").innerHTML="";
-
-  setStatus("musicStatus","La generación musical puede tardar varios minutos.");
-
-  try {
-    const r=await fetch(API+"/api/generate-music",{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({
-        prompt,
-        style:$("musicStyle").value,
-        mode:$("musicMode").value
-      })
-    });
-
-    const data=await r.json();
-
-    if(!r.ok)throw new Error(data.error||"Error de generación musical");
+  const prompt=$("musicPrompt").value.trim();if(!prompt){setStatus("musicStatus","Describí la música que querés crear.",true);return;}
+  const button=$("makeMusic");button.disabled=true;button.textContent="Componiendo…";$("musicOutput").replaceChildren();
+  setStatus("musicStatus","Solicitando la generación musical al servidor…");
+  try{
+    const r=await fetch(API_BASE+"/api/generate-music",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt,style:$("musicStyle").value,mode:$("musicMode").value})});
+    const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.error||"Error musical ("+r.status+").");
     if(!data.audio)throw new Error("El servidor no devolvió audio.");
-
     const url=`data:${data.mimeType||"audio/mpeg"};base64,${data.audio}`;
-
-    const audio=document.createElement("audio");
-    audio.controls=true;
-    audio.src=url;
-
-    const link=document.createElement("a");
-    link.className="download";
-    link.href=url;
-    link.download="genesis-musica.mp3";
-    link.textContent="Descargar música";
-
+    const audio=document.createElement("audio");audio.controls=true;audio.src=url;
+    const link=document.createElement("a");link.className="download";link.href=url;link.download="genesis-musica.mp3";link.textContent="Descargar música";
     $("musicOutput").append(audio,document.createElement("br"),link);
-
-    if(data.lyrics) {
-      const lyrics=document.createElement("p");
-      lyrics.className="msg bot";
-      lyrics.textContent=data.lyrics;
-      $("musicOutput").appendChild(lyrics);
-    }
-
+    if(data.lyrics){const lyrics=document.createElement("p");lyrics.className="msg bot";lyrics.textContent=data.lyrics;$("musicOutput").appendChild(lyrics);}
     setStatus("musicStatus","¡Tu música está lista!");
-
-  } catch(err) {
-    setStatus("musicStatus",err.message,true);
-  } finally {
-    button.disabled=false;
-    button.textContent="Generar música";
-  }
+  }catch(err){setStatus("musicStatus",err.message,true);}
+  finally{button.disabled=false;button.textContent="Generar música";}
 });
 
-async function updateDate() {
-  try {
-    const r=await fetch(API+"/api/date");
-
-    if(!r.ok)throw new Error("Fecha no disponible");
-
-    const d=await r.json();
-
-    $("dateLine").textContent=`${d.date} · ${d.time} · ${d.year}`;
-
-  } catch {
-    $("dateLine").textContent=new Intl.DateTimeFormat("es-AR",{
-      timeZone:"America/Argentina/Cordoba",
-      dateStyle:"full",
-      timeStyle:"medium"
-    }).format(new Date());
-  }
+function updateDate(){
+  $("dateLine").textContent=new Intl.DateTimeFormat("es-AR",{timeZone:"America/Argentina/Cordoba",dateStyle:"full",timeStyle:"medium"}).format(new Date());
 }
-
-updateDate();
-setInterval(updateDate,60000);
+updateDate();setInterval(updateDate,60000);
 </script>
-
 </body>
 </html>
 
