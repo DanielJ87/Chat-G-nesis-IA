@@ -65,12 +65,7 @@ function cleanPrompt(value, max = 1200) {
 async function callInteractions(model, input, responseFormat) {
   const body = { model, input };
 
-  response_format: {
-  type: "image",
-  mime_type: "image/jpeg",
-  aspect_ratio: "1:1",
-  image_size: "1K"
-  }
+  if (responseFormat) {
     body.response_format = responseFormat;
   }
 
@@ -126,11 +121,6 @@ function getGeneratedOutput(data, type) {
 app.post("/api/chat", async (req, res) => {
   try {
     if (!requireKey(res)) return;
-    if (!ai) {
-      return res.status(500).json({
-        error: "Gemini no está inicializado."
-      });
-    }
 
     const messages = Array.isArray(req.body.messages)
       ? req.body.messages
@@ -192,7 +182,7 @@ app.post("/api/generate-image", async (req, res) => {
       `Generá una imagen original de alta calidad basada en esta instrucción: ${prompt}`,
       {
         type: "image",
-        mime_type: "image/png",
+        mime_type: "image/jpeg",
         aspect_ratio: "1:1",
         image_size: "1K"
       }
@@ -208,7 +198,7 @@ app.post("/api/generate-image", async (req, res) => {
 
     return res.json({
       image: image.data,
-      mimeType: image.mime_type || "image/png",
+      mimeType: image.mime_type || "image/jpeg",
       prompt
     });
 
@@ -238,7 +228,7 @@ app.post("/api/generate-sticker", async (req, res) => {
     const stickerPrompt =
       `Diseñá un único sticker original, estilo ilustración limpia y expresiva, ` +
       `sujeto centrado, contorno blanco grueso tipo pegatina, sin texto salvo que se solicite, ` +
-      `sin marcos ni elementos de interfaz. Fondo simple y uniforme para facilitar recorte. ` +
+      `sin marcos ni elementos de interfaz. Fondo simple y uniforme. ` +
       `Descripción: ${prompt}`;
 
     const data = await callInteractions(
@@ -246,7 +236,7 @@ app.post("/api/generate-sticker", async (req, res) => {
       stickerPrompt,
       {
         type: "image",
-        mime_type: "image/png",
+        mime_type: "image/jpeg",
         aspect_ratio: "1:1",
         image_size: "1K"
       }
@@ -262,7 +252,7 @@ app.post("/api/generate-sticker", async (req, res) => {
 
     return res.json({
       image: image.data,
-      mimeType: image.mime_type || "image/png",
+      mimeType: image.mime_type || "image/jpeg",
       prompt
     });
 
@@ -341,6 +331,7 @@ app.post("/api/generate-music", async (req, res) => {
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`GENESIS IA funcionando en puerto ${PORT}`);
 });
+    
 
 
  
