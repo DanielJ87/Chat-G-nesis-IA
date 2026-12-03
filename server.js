@@ -1,4 +1,4 @@
-de
+dede
 import express from "express";
 import { GoogleGenAI } from "@google/genai";
 import path from "node:path";
@@ -338,31 +338,7 @@ ${prompt}
       input: stickerPrompt
     });
 
-    const image = getOutput(interaction, "image");
-
-    if (!image?.data) {
-      throw new Error(
-        "El modelo no devolvió el sticker. Revisá la disponibilidad y la cuota de tu API."
-      );
-    }
-
-    return res.json({
-      image: image.data,
-      mimeType: image.mime_type || "image/png",
-      prompt
-    });
-
-  } catch (error) {
-    console.error("Error generando sticker:", getErrorMessage(error));
-
-    return res.status(500).json({
-      error: getErrorMessage(error)
-    });
-  }
-});
-
-
- // LEER MEMORIA PERSISTENTE.
+ // GENERACIÓN DE MÚSICA.
 app.post("/api/generate-music", async (req, res) => {
   try {
     if (!requireAI(res)) return;
@@ -400,6 +376,28 @@ Create original music. Do not imitate real singers or copy existing songs.
 
     if (!audio?.data) {
       throw new Error(
+        "El modelo no devolvió audio. Revisá la disponibilidad de Lyria para tu cuenta."
+      );
+    }
+
+    return res.json({
+      audio: audio.data,
+      mimeType: audio.mime_type || "audio/mpeg",
+      lyrics: typeof lyrics === "string"
+        ? lyrics
+        : lyrics?.text || "",
+      mode
+    });
+
+  } catch (error) {
+    console.error("Error generando música:", getErrorMessage(error));
+
+    return res.status(500).json({
+      error: getErrorMessage(error)
+    });
+  }
+});
+    
         "El modelo no devolvió audio. Revisá la disponibilidad de Lyria para tu cuenta."
       );
     }
