@@ -338,10 +338,9 @@ ${prompt}
       input: stickerPrompt
     });
 
- // GENERACIÓN DE MÚSICA
+ 
     
- // GENERACIÓN DE MÚSICA.
-app.post("/api/generate-music", async (req, res) => {
+ 
   try {
     if (!requireAI(res)) return;
 
@@ -440,8 +439,7 @@ Create original music. Do not imitate real singers or copy existing songs.
       throw new Error(
         "El modelo no devolvió audio. Revisá la disponibilidad de Lyria para tu cuenta."
       
- // GENERACIÓN DE MÚSICA.
-app.post("/api/generate-music", async (req, res) => {
+
   try {
     if (!requireAI(res)) return;
 
