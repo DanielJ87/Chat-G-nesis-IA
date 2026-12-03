@@ -391,8 +391,11 @@ Create original music. Do not imitate real singers or copy existing songs.
 
     const interaction = await ai.interactions.create({
   model: IMAGE_MODEL,
-  input: "Generá una imagen original de alta calidad basada en esta descripción: " + prompt,
+  input: stickerPrompt,
   response_modalities: ["image"]
+});
+
+const image = getOutput(interaction, "image");
 });
 
 const image = getOutput(interaction, "image");
