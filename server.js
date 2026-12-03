@@ -476,6 +476,58 @@ const image = getOutput(interaction, "image");
       mode
     });
 
+  
+ // GENERACIÓN DE MÚSICA.
+app.post("/api/generate-music", async (req, res) => {
+  try {
+    if (!requireAI(res)) return;
+
+    const prompt = cleanText(req.body?.prompt, 1500);
+    const style = cleanText(req.body?.style, 100);
+    const mode = req.body?.mode === "instrumental"
+      ? "instrumental"
+      : "song";
+
+    if (!prompt) {
+      return res.status(400).json({
+        error: "Describí la música que querés crear."
+      });
+    }
+
+    const direction = mode === "instrumental"
+      ? "Create an instrumental music clip with no singing or spoken voice."
+      : "Create an original music clip. Include vocals only if supported by the selected model.";
+
+    const musicPrompt = `
+${direction}
+Genre and style: ${style || "Choose a suitable style"}.
+Mood, instruments and details: ${prompt}.
+Create original music. Do not imitate real singers or copy existing songs.
+`;
+
+    const interaction = await ai.interactions.create({
+      model: MUSIC_MODEL,
+      input: musicPrompt
+    });
+
+    const audio = getOutput(interaction, "audio");
+    const lyrics = getOutput(interaction, "text");
+
+    if (!audio?.data) {
+      throw new Error(
+        "El modelo no devolvió audio. Revisá la disponibilidad de Lyria para tu cuenta."
+      );
+    }
+
+    return res.json({
+      audio: audio.data,
+      mimeType: audio.mime_type || "audio/mpeg",
+      lyrics: typeof lyrics === "string"
+        ? lyrics
+        : lyrics?.text || "",
+      mode
+    });
+
   } catch (error) {
     console.error("Error generando música:", getErrorMessage(error));
 
@@ -484,6 +536,7 @@ const image = getOutput(interaction, "image");
     });
   }
 });
+
 
 // LEER MEMORIA PERSISTENTE.
 app.get("/api/memory", async (req, res) => {
