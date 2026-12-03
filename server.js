@@ -390,8 +390,12 @@ Create original music. Do not imitate real singers or copy existing songs.
 `;
 
     const interaction = await ai.interactions.create({
-      model: MUSIC_MODEL,
-      input: musicPrompt
+  model: IMAGE_MODEL,
+  input: "Generá una imagen original de alta calidad basada en esta descripción: " + prompt,
+  response_modalities: ["image"]
+});
+
+const image = getOutput(interaction, "image");
     });
 
     const audio = getOutput(interaction, "audio");
