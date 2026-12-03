@@ -1,4 +1,4 @@
-
+de
 import express from "express";
 import { GoogleGenAI } from "@google/genai";
 import path from "node:path";
@@ -362,7 +362,7 @@ ${prompt}
 });
 
 
- // GENERACIÓN DE MÚSICA.
+ // LEER MEMORIA PERSISTENTE.
 app.post("/api/generate-music", async (req, res) => {
   try {
     if (!requireAI(res)) return;
