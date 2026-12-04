@@ -256,11 +256,12 @@ footer { text-align:center; color:#777d9d; font-size:12px; padding:20px; }
       <button type="button" class="secondary" id="voiceStopMic">⏹ Detener micrófono</button>
     </div>
 
-    <label for="voiceAuto" class="small">Respuesta hablada automática</label>
-    <select id="voiceAuto">
-      <option value="off">Desactivada</option>
-      <option value="on">Activada</option>
-    </select>
+    
+<select id="voiceAuto">
+  <option value="off">Desactivada</option>
+  <option value="on" selected>Activada</option>
+</select>
+    
 
     <label for="voiceSelect" class="small">Elegir voz</label>
     <select id="voiceSelect">
@@ -588,11 +589,116 @@ $("voiceStop").addEventListener("click", () => {
    RECONOCIMIENTO DE VOZ
 ================================ */
 
-  function genesisStartMic() {
+function genesisStartMic() {
   if (!SpeechAPI) {
-    showStatus("voiceStatus", "Tu navegador no admite el reconocimiento de voz. Probá con Chrome.", true);
+    showStatus("voiceStatus",
+      "Tu navegador no admite reconocimiento de voz. Probá con Chrome.", true);
     return;
   }
+
+  if (genesisRecognition) {
+    try {
+      genesisRecognition.abort();
+    } catch (error) {}
+  }
+
+  const input = $("chatInput");
+  input.value = "";
+
+  let finalTranscript = "";
+  let interimTranscript = "";
+  let recognitionHadError = false;
+
+  genesisRecognition = new SpeechAPI();
+  genesisRecognition.lang = "es-AR";
+  genesisRecognition.continuous = false;
+  genesisRecognition.interimResults = true;
+  genesisRecognition.maxAlternatives = 1;
+
+  genesisRecognition.onstart = () => {
+    showStatus("voiceStatus", "Te estoy escuchando...");
+    showStatus("chatStatus", "Te estoy escuchando...");
+  };
+
+  genesisRecognition.onresult = (event) => {
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      const result = event.results[i];
+      const words = result[0]?.transcript || "";
+
+      if (result.isFinal) {
+        finalTranscript += words + " ";
+      } else {
+        interimTranscript = words;
+      }
+    }
+
+    input.value =
+      (finalTranscript + interimTranscript).trim();
+  };
+
+  genesisRecognition.onerror = (event) => {
+    recognitionHadError = true;
+
+    const message =
+      "Error de micrófono: " + event.error;
+
+    showStatus("voiceStatus", message, true);
+    showStatus("chatStatus", message, true);
+  };
+
+  genesisRecognition.onend = () => {
+    const spokenText =
+      (finalTranscript || interimTranscript || input.value).trim();
+
+    if (!spokenText) {
+      if (!recognitionHadError) {
+        showStatus("voiceStatus",
+          "No recibí ninguna frase. Intentá nuevamente.", true);
+      }
+      return;
+    }
+
+    input.value = spokenText;
+
+    showStatus("voiceStatus", "Enviando mensaje a GENESIS...");
+    showStatus("chatStatus", "Enviando tu mensaje...");
+
+    const form = $("chatForm");
+
+    if (typeof form.requestSubmit === "function") {
+      form.requestSubmit();
+    } else {
+      form.dispatchEvent(
+        new Event("submit", {
+          bubbles: true,
+          cancelable: true
+        })
+      );
+    }
+  };
+
+  try {
+    genesisRecognition.start();
+  } catch (error) {
+    showStatus("voiceStatus",
+      "No se pudo iniciar el micrófono. Revisá los permisos.", true);
+  }
+}
+
+function genesisStopMic() {
+  if (genesisRecognition) {
+    try {
+      genesisRecognition.stop();
+    } catch (error) {}
+  }
+}
+
+$("startMic").addEventListener("click", genesisStartMic);
+$("voiceMic").addEventListener("click", genesisStartMic);
+$("stopMic").addEventListener("click", genesisStopMic);
+$("voiceStopMic").addEventListener("click", genesisStopMic);
+
+  </script>
 
   if (genesisRecognition) {
     try { genesisRecognition.abort(); } catch (error) {}
