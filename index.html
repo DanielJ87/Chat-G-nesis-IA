@@ -546,7 +546,7 @@ if ("speechSynthesis" in window) {
 /* Probar voz */
 
 $("voiceTest").addEventListener("click", () => {
-  genesisSpeak("Hola, soy GENESIS IA. Esta es una prueba de mi voz.");
+  genesisSpeak("Hola, soy Genesis.Esta es una prueba de mi voz.");
 });
 
 /* Escuchar última respuesta */
@@ -588,48 +588,50 @@ $("voiceStop").addEventListener("click", () => {
    RECONOCIMIENTO DE VOZ
 ================================ */
 
-function genesisStartMic() {
+  function genesisStartMic() {
   if (!SpeechAPI) {
-    showStatus(
-      "voiceStatus",
-      "Tu navegador no admite reconocimiento de voz. Probá con Chrome.",
-      true
-    );
+    showStatus("voiceStatus", "Tu navegador no admite el reconocimiento de voz. Probá con Chrome.", true);
     return;
   }
 
   if (genesisRecognition) {
-    try {
-      genesisRecognition.stop();
-    } catch (error) {}
+    try { genesisRecognition.abort(); } catch (error) {}
   }
 
   genesisRecognition = new SpeechAPI();
-
   genesisRecognition.lang = "es-AR";
   genesisRecognition.continuous = false;
   genesisRecognition.interimResults = true;
+  genesisRecognition.maxAlternatives = 1;
+
+  let finalTranscript = "";
+  let recognitionHadError = false;
 
   genesisRecognition.onstart = () => {
     showStatus("voiceStatus", "Te estoy escuchando...");
-    showStatus("chatStatus", "Micrófono activado. Hablá ahora.");
   };
 
   genesisRecognition.onresult = (event) => {
-    let transcript = "";
+    let interim = "";
+    finalTranscript = "";
 
-    for (
-      let i = event.resultIndex;
-      i < event.results.length;
-      i++
-    ) {
-      transcript += event.results[i][0].transcript;
+    for (let i = 0; i < event.results.length; i++) {
+      const result = event.results[i];
+      const words = result[0].transcript || "";
+
+      if (result.isFinal) {
+        finalTranscript += words + " ";
+      } else {
+        interim += words;
+      }
     }
 
-    $("chatInput").value = transcript;
+    $("chatInput").value =
+      (finalTranscript + interim).trim();
   };
 
   genesisRecognition.onerror = (event) => {
+    recognitionHadError = true;
     showStatus(
       "voiceStatus",
       "Error de micrófono: " + event.error,
@@ -638,7 +640,18 @@ function genesisStartMic() {
   };
 
   genesisRecognition.onend = () => {
-    showStatus("voiceStatus", "Micrófono detenido.");
+    if (recognitionHadError) return;
+
+    const spokenText = finalTranscript.trim();
+
+    if (!spokenText) {
+      showStatus("voiceStatus", "No recibí una frase completa. Intentá nuevamente.", true);
+      return;
+    }
+
+    $("chatInput").value = spokenText;
+    showStatus("voiceStatus", "Enviando mensaje a GENESIS...");
+    $("chatForm").requestSubmit();
   };
 
   try {
@@ -650,27 +663,16 @@ function genesisStartMic() {
 
 function genesisStopMic() {
   if (genesisRecognition) {
-    try {
-      genesisRecognition.stop();
-    } catch (error) {}
+    try { genesisRecognition.stop(); } catch (error) {}
   }
 }
 
 $("startMic").addEventListener("click", genesisStartMic);
 $("voiceMic").addEventListener("click", genesisStartMic);
-
 $("stopMic").addEventListener("click", genesisStopMic);
 $("voiceStopMic").addEventListener("click", genesisStopMic);
 
-/* ================================
-   INICIO DE GENESIS IA
-================================ */
-
-showStatus("voiceStatus", "Sistema de voz preparado.");
-
-</script>
-</body>
-</html>
+    
 
     
       
