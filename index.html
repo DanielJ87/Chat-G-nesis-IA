@@ -342,12 +342,157 @@ footer {
   <p class="small">Próximo paso: elegir el proveedor, revisar sus costos y conectar su API de forma segura en el servidor.</p>
 </section>
 
-<section class="panel" id="panel-voice">
-  <h2>Voz y audio</h2>
-  <p class="hint">Este módulo queda preparado para incorporar dictado por voz, lectura de respuestas y generación de voz.</p>
-  <div class="msg bot">Estado: integración pendiente. La voz se activará cuando conectemos un servicio compatible y probemos entrada y salida de audio.</div>
-  <p class="small">La clave del proveedor nunca debe escribirse en esta pantalla ni dentro del código del navegador.</p>
-</section>
+
+/* ===== GENESIS IA - SISTEMA DE VOZ ===== */
+
+const SpeechAPI =
+  window.SpeechRecognition ||
+  window.webkitSpeechRecognition;
+
+let genesisRecognition = null;
+let genesisLastReply = "";
+
+function voiceStatus(message, error = false) {
+  const el = document.getElementById("voiceStatus");
+  if (!el) return;
+  el.textContent = message;
+  el.classList.toggle("error", error);
+}
+
+function genesisSpeak(text) {
+  if (!("speechSynthesis" in window)) {
+    voiceStatus("Tu navegador no admite lectura de voz.", true);
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(text);
+  speech.lang = "es-AR";
+  speech.rate = 1;
+  speech.pitch = 1;
+
+  const voices = window.speechSynthesis.getVoices();
+  const spanish = voices.find(v => v.lang.toLowerCase().startsWith("es-ar"))
+    || voices.find(v => v.lang.toLowerCase().startsWith("es"));
+
+  if (spanish) speech.voice = spanish;
+
+  speech.onstart = () => voiceStatus("GENESIS IA está hablando...");
+  speech.onend = () => voiceStatus("Respuesta terminada.");
+  speech.onerror = () => voiceStatus("Error al reproducir la voz.", true);
+
+  window.speechSynthesis.speak(speech);
+}
+
+function genesisStartMic() {
+  if (!SpeechAPI) {
+    voiceStatus("Reconocimiento no disponible. Probá con Google Chrome.", true);
+    return;
+  }
+
+  if (genesisRecognition) {
+    try { genesisRecognition.stop(); } catch(e) {}
+  }
+
+  const recognition = new SpeechAPI();
+  genesisRecognition = recognition;
+
+  recognition.lang = "es-AR";
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+  recognition.onstart = () =>
+    voiceStatus("Te estoy escuchando...");
+
+  recognition.onresult = event => {
+    const text = event.results[0][0].transcript.trim();
+
+    document.getElementById("chatInput").value = text;
+
+    showTab("chat");
+
+    voiceStatus("Te entendí: " + text + ". Tocá Enviar.");
+    document.getElementById("chatInput").focus();
+  };
+
+  recognition.onerror = event => {
+    voiceStatus("Error de micrófono: " + event.error, true);
+  };
+
+  recognition.onend = () => {
+    if (genesisRecognition === recognition) {
+      genesisRecognition = null;
+    }
+  };
+
+  try {
+    recognition.start();
+  } catch(e) {
+    voiceStatus("No se pudo iniciar el micrófono.", true);
+    genesisRecognition = null;
+  }
+}
+
+document.getElementById("voiceMic")
+  .addEventListener("click", genesisStartMic);
+
+document.getElementById("voiceStopMic")
+  .addEventListener("click", () => {
+    if (genesisRecognition) {
+      genesisRecognition.stop();
+      genesisRecognition = null;
+    }
+    voiceStatus("Micrófono detenido.");
+  });
+
+document.getElementById("voiceReadLast")
+  .addEventListener("click", () => {
+    if (genesisLastReply) {
+      genesisSpeak(genesisLastReply);
+    } else {
+      voiceStatus("Todavía no hay respuestas para leer.");
+    }
+  });
+
+document.getElementById("voicePause")
+  .addEventListener("click", () => {
+    window.speechSynthesis.pause();
+    voiceStatus("Audio pausado.");
+  });
+
+document.getElementById("voiceResume")
+  .addEventListener("click", () => {
+    window.speechSynthesis.resume();
+    voiceStatus("Audio reanudado.");
+  });
+
+document.getElementById("voiceStop")
+  .addEventListener("click", () => {
+    window.speechSynthesis.cancel();
+    voiceStatus("Audio detenido.");
+  });
+
+/* Guardar y leer las respuestas del asistente */
+
+const originalAddMessage = addMessage;
+
+addMessage = function(text, who) {
+  originalAddMessage(text, who);
+
+  if (who === "bot") {
+    genesisLastReply = text;
+
+    const auto = document.getElementById("voiceAuto");
+
+    if (auto && auto.value === "on") {
+      genesisSpeak(text);
+    }
+  }
+};
+
+/* ===== FIN DEL SISTEMA DE VOZ ===== */
+  
 
 </main>
 
