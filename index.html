@@ -17,9 +17,7 @@
   --accent:#9b8cff;
   --accent2:#6d5ce7;
 }
-
 * { box-sizing:border-box; }
-
 body {
   margin:0;
   background:radial-gradient(circle at top,#242044 0,#0e1020 55%);
@@ -27,7 +25,6 @@ body {
   font-family:Arial,sans-serif;
   min-height:100vh;
 }
-
 header {
   padding:20px 16px 14px;
   text-align:center;
@@ -37,38 +34,21 @@ header {
   top:0;
   z-index:5;
 }
-
 h1 {
   margin:0;
   color:#b6aaff;
   letter-spacing:1px;
   font-size:26px;
 }
-
-header p {
-  margin:7px 0;
-  color:var(--muted);
-  font-size:14px;
-}
-
-#dateLine {
-  font-size:12px;
-  color:#a8a9c6;
-}
-
-main {
-  width:min(100%,950px);
-  margin:0 auto;
-  padding:16px;
-}
-
+header p { margin:7px 0; color:var(--muted); font-size:14px; }
+#dateLine { font-size:12px; color:#a8a9c6; }
+main { width:min(100%,950px); margin:0 auto; padding:16px; }
 .tabs {
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:8px;
   margin-bottom:14px;
 }
-
 .tab {
   border:1px solid var(--line);
   border-radius:13px;
@@ -77,13 +57,7 @@ main {
   color:var(--muted);
   font-weight:bold;
 }
-
-.tab.active {
-  background:var(--accent2);
-  color:white;
-  border-color:var(--accent);
-}
-
+.tab.active { background:var(--accent2); color:white; border-color:var(--accent); }
 .panel {
   display:none;
   background:rgba(25,28,51,.96);
@@ -92,21 +66,14 @@ main {
   padding:16px;
   min-height:420px;
 }
-
 .panel.active { display:block; }
-
-.panel h2 {
-  margin:0 0 7px;
-  font-size:21px;
-}
-
+.panel h2 { margin:0 0 7px; font-size:21px; }
 .hint {
   color:var(--muted);
   font-size:13px;
   line-height:1.5;
   margin:0 0 15px;
 }
-
 textarea,input,select {
   width:100%;
   border:1px solid #484d70;
@@ -117,12 +84,7 @@ textarea,input,select {
   font:16px Arial;
   outline:none;
 }
-
-textarea {
-  min-height:105px;
-  resize:vertical;
-}
-
+textarea { min-height:105px; resize:vertical; }
 button,.download {
   cursor:pointer;
   border:0;
@@ -135,28 +97,15 @@ button,.download {
   text-decoration:none;
   display:inline-block;
 }
-
-button:disabled {
-  opacity:.55;
-  cursor:wait;
-}
-
+button:disabled { opacity:.55; cursor:wait; }
 .secondary { background:#353956; }
-
-.actions {
-  display:flex;
-  gap:9px;
-  flex-wrap:wrap;
-  margin-top:12px;
-}
-
+.actions { display:flex; gap:9px; flex-wrap:wrap; margin-top:12px; }
 #messages {
   height:330px;
   overflow:auto;
   padding:6px 2px;
   margin-bottom:10px;
 }
-
 .msg {
   padding:12px 14px;
   border-radius:14px;
@@ -165,31 +114,11 @@ button:disabled {
   overflow-wrap:anywhere;
   line-height:1.5;
 }
-
-.user {
-  background:#39345f;
-  margin-left:9%;
-}
-
-.bot {
-  background:#252a45;
-  margin-right:9%;
-}
-
-#chatForm {
-  display:flex;
-  gap:8px;
-  align-items:stretch;
-}
-
-#chatInput {
-  min-height:52px;
-  max-height:130px;
-  flex:1;
-}
-
+.user { background:#39345f; margin-left:9%; }
+.bot { background:#252a45; margin-right:9%; }
+#chatForm { display:flex; gap:8px; align-items:stretch; }
+#chatInput { min-height:52px; max-height:130px; flex:1; }
 .output { margin-top:16px; }
-
 .output img {
   display:block;
   max-width:100%;
@@ -200,33 +129,16 @@ button:disabled {
   margin:12px auto;
   background:#fff;
 }
-
-audio {
-  width:100%;
-  margin-top:14px;
-}
-
+audio { width:100%; margin-top:14px; }
 .status {
   margin-top:12px;
   color:#c8c4ff;
   white-space:pre-wrap;
   font-size:14px;
 }
-
 .error { color:#ffaaaa; }
-
-footer {
-  text-align:center;
-  color:#777d9d;
-  font-size:12px;
-  padding:20px;
-}
-
-.small {
-  font-size:12px;
-  color:var(--muted);
-}
-
+footer { text-align:center; color:#777d9d; font-size:12px; padding:20px; }
+.small { font-size:12px; color:var(--muted); }
 @media(max-width:520px) {
   header { padding:15px 10px 12px; }
   h1 { font-size:23px; }
@@ -240,7 +152,6 @@ footer {
 </head>
 
 <body>
-
 <header>
   <h1>✧ GENESIS IA</h1>
   <p>Tu asistente personal creativo</p>
@@ -248,7 +159,6 @@ footer {
 </header>
 
 <main>
-
 <nav class="tabs" aria-label="Herramientas">
   <button class="tab active" data-tab="chat">💬 Chat</button>
   <button class="tab" data-tab="image">🖼️ Imágenes</button>
@@ -261,33 +171,24 @@ footer {
 <section class="panel active" id="panel-chat">
   <h2>Chat inteligente</h2>
   <p class="hint">Conversá con Génesis IA. Tus mensajes recientes se guardan en este dispositivo.</p>
-
   <div class="actions" style="margin:0 0 8px">
     <button class="secondary" id="newChat">Nuevo chat</button>
   </div>
-
   <div id="messages">
     <div class="msg bot">¡Hola! Soy Génesis IA. ¿Qué te gustaría hacer hoy?</div>
   </div>
-
   <form id="chatForm">
     <textarea id="chatInput" placeholder="Escribí tu mensaje…" required></textarea>
     <button id="sendButton" type="submit">Enviar</button>
   </form>
-
   <div class="status" id="chatStatus" aria-live="polite"></div>
 </section>
 
 <section class="panel" id="panel-image">
   <h2>Crear imágenes</h2>
   <p class="hint">Describí la imagen que querés generar.</p>
-
   <textarea id="imagePrompt" placeholder="Ej.: Un paisaje fantástico al atardecer, estilo cinematográfico…"></textarea>
-
-  <div class="actions">
-    <button id="makeImage">Generar imagen</button>
-  </div>
-
+  <div class="actions"><button id="makeImage">Generar imagen</button></div>
   <div class="status" id="imageStatus" aria-live="polite"></div>
   <div class="output" id="imageOutput"></div>
 </section>
@@ -295,13 +196,8 @@ footer {
 <section class="panel" id="panel-sticker">
   <h2>Crear stickers</h2>
   <p class="hint">Creá personajes y pegatinas originales con contorno blanco. La transparencia no está garantizada por el modelo.</p>
-
   <textarea id="stickerPrompt" placeholder="Ej.: Un gatito feliz saludando, estilo caricatura…"></textarea>
-
-  <div class="actions">
-    <button id="makeSticker">Crear sticker</button>
-  </div>
-
+  <div class="actions"><button id="makeSticker">Crear sticker</button></div>
   <div class="status" id="stickerStatus" aria-live="polite"></div>
   <div class="output" id="stickerOutput"></div>
 </section>
@@ -309,59 +205,130 @@ footer {
 <section class="panel" id="panel-music">
   <h2>Crear música</h2>
   <p class="hint">Generá canciones con voz y letra original o piezas instrumentales.</p>
-
   <label class="small" for="musicMode">Tipo de creación</label>
-
   <select id="musicMode">
     <option value="song">Canción completa con voz y letra</option>
     <option value="instrumental">Música instrumental</option>
   </select>
-
   <div style="height:10px"></div>
-
   <label class="small" for="musicStyle">Estilo musical</label>
-
   <input id="musicStyle" placeholder="Ej.: pop, rock, cumbia, folklore, electrónica…">
-
   <div style="height:10px"></div>
-
   <textarea id="musicPrompt" placeholder="Contá de qué querés que trate la canción o cómo debe sonar…"></textarea>
-
-  <div class="actions">
-    <button id="makeMusic">Generar música</button>
-  </div>
-
+  <div class="actions"><button id="makeMusic">Generar música</button></div>
   <div class="status" id="musicStatus" aria-live="polite"></div>
   <div class="output" id="musicOutput"></div>
 </section>
 
 <section class="panel" id="panel-video">
   <h2>Crear videos</h2>
-  <p class="hint">Este módulo ya está reservado en GENESIS IA. La generación de videos requiere conectar un proveedor de video y configurar sus credenciales en el servidor.</p>
-  <div class="msg bot">Estado: integración pendiente. No se simulará una generación ni se mostrarán resultados falsos. Conservamos este espacio para activar el servicio real.</div>
+  <p class="hint">Este módulo está reservado para conectar un proveedor real de generación de videos.</p>
+  <div class="msg bot">Estado: integración pendiente. No se simulará una generación ni se mostrarán resultados falsos.</div>
   <p class="small">Próximo paso: elegir el proveedor, revisar sus costos y conectar su API de forma segura en el servidor.</p>
 </section>
 
+<section class="panel" id="panel-voice">
+  <h2>Voz de GENESIS IA</h2>
+  <p class="hint">Hablá para dictar un mensaje y escuchá las respuestas de GENESIS IA.</p>
 
-/* ===== GENESIS IA - SISTEMA DE VOZ ===== */
+  <div class="actions">
+    <button id="voiceMic">🎙️ Hablar</button>
+    <button class="secondary" id="voiceStopMic">Detener micrófono</button>
+  </div>
 
-const SpeechAPI =
-  window.SpeechRecognition ||
-  window.webkitSpeechRecognition;
+  <div style="height:14px"></div>
+  <label class="small" for="voiceAuto">Leer respuestas automáticamente</label>
+  <select id="voiceAuto">
+    <option value="off">Desactivado</option>
+    <option value="on">Activado</option>
+  </select>
 
-let genesisRecognition = null;
+  <div class="actions">
+    <button id="voiceReadLast">🔊 Leer última respuesta</button>
+    <button class="secondary" id="voicePause">Pausar</button>
+    <button class="secondary" id="voiceResume">Reanudar</button>
+    <button class="secondary" id="voiceStop">Detener audio</button>
+  </div>
+
+  <div class="status" id="voiceStatus" aria-live="polite">La función de voz está preparada. Tocá Hablar para probar.</div>
+  <p class="small">El reconocimiento de voz depende del navegador y puede necesitar conexión a internet.</p>
+</section>
+</main>
+
+<footer>
+  GENESIS IA · Base 2.0 · Las funciones dependen de proveedores, permisos y cuotas configuradas.
+</footer>
+
+<script>
+const API = "";
+
+const $ = id => document.getElementById(id);
+let history = [];
 let genesisLastReply = "";
+let genesisRecognition = null;
 
-function voiceStatus(message, error = false) {
-  const el = document.getElementById("voiceStatus");
+const SpeechAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+function setStatus(id,text,isError=false) {
+  const el = $(id);
   if (!el) return;
-  el.textContent = message;
-  el.classList.toggle("error", error);
+  el.textContent = text;
+  el.classList.toggle("error",isError);
+}
+
+function showTab(name) {
+  document.querySelectorAll(".tab").forEach(b =>
+    b.classList.toggle("active",b.dataset.tab===name)
+  );
+  document.querySelectorAll(".panel").forEach(p =>
+    p.classList.toggle("active",p.id==="panel-"+name)
+  );
+}
+
+document.querySelectorAll(".tab").forEach(b =>
+  b.addEventListener("click",()=>showTab(b.dataset.tab))
+);
+
+try {
+  history = JSON.parse(localStorage.getItem("genesisChatHistory") || "[]");
+  if (!Array.isArray(history)) history = [];
+} catch {
+  history = [];
+}
+
+function addMessage(text,who) {
+  const box = $("messages");
+  const div = document.createElement("div");
+  div.className = "msg "+who;
+  div.textContent = text;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+
+function renderHistory() {
+  const box = $("messages");
+  box.innerHTML = "";
+
+  if (!history.length) {
+    const welcome = document.createElement("div");
+    welcome.className = "msg bot";
+    welcome.textContent = "¡Hola! Soy Génesis IA. ¿Qué te gustaría hacer hoy?";
+    box.appendChild(welcome);
+  } else {
+    history.forEach(m => {
+      addMessage(m.content,m.role==="user"?"user":"bot");
+    });
+  }
+  box.scrollTop = box.scrollHeight;
+}
+
+function voiceStatus(message,isError=false) {
+  setStatus("voiceStatus",message,isError);
 }
 
 function genesisSpeak(text) {
-  if (!("speechSynthesis" in window)) {
-    voiceStatus("Tu navegador no admite lectura de voz.", true);
+  if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+    voiceStatus("Tu navegador no admite lectura de voz. Probá con Chrome.",true);
     return;
   }
 
@@ -380,14 +347,14 @@ function genesisSpeak(text) {
 
   speech.onstart = () => voiceStatus("GENESIS IA está hablando...");
   speech.onend = () => voiceStatus("Respuesta terminada.");
-  speech.onerror = () => voiceStatus("Error al reproducir la voz.", true);
+  speech.onerror = () => voiceStatus("No se pudo reproducir el audio.",true);
 
   window.speechSynthesis.speak(speech);
 }
 
 function genesisStartMic() {
   if (!SpeechAPI) {
-    voiceStatus("Reconocimiento no disponible. Probá con Google Chrome.", true);
+    voiceStatus("El reconocimiento de voz no está disponible en este navegador. Probá con Google Chrome.",true);
     return;
   }
 
@@ -397,323 +364,196 @@ function genesisStartMic() {
 
   const recognition = new SpeechAPI();
   genesisRecognition = recognition;
-
   recognition.lang = "es-AR";
   recognition.continuous = false;
   recognition.interimResults = false;
 
-  recognition.onstart = () =>
-    voiceStatus("Te estoy escuchando...");
+  recognition.onstart = () => voiceStatus("Te estoy escuchando...");
 
   recognition.onresult = event => {
-    const text = event.results[0][0].transcript.trim();
-
-    document.getElementById("chatInput").value = text;
-
+    const spokenText = event.results[0][0].transcript.trim();
+    $("chatInput").value = spokenText;
     showTab("chat");
-
-    voiceStatus("Te entendí: " + text + ". Tocá Enviar.");
-    document.getElementById("chatInput").focus();
+    voiceStatus("Te entendí: " + spokenText + ". Tocá Enviar para mandar el mensaje.");
+    $("chatInput").focus();
   };
 
   recognition.onerror = event => {
-    voiceStatus("Error de micrófono: " + event.error, true);
+    voiceStatus("Error de micrófono: " + event.error + ". Revisá los permisos.",true);
   };
 
   recognition.onend = () => {
-    if (genesisRecognition === recognition) {
-      genesisRecognition = null;
-    }
+    if (genesisRecognition === recognition) genesisRecognition = null;
   };
 
   try {
     recognition.start();
   } catch(e) {
-    voiceStatus("No se pudo iniciar el micrófono.", true);
+    voiceStatus("No se pudo iniciar el micrófono. Probá nuevamente.",true);
     genesisRecognition = null;
   }
 }
 
-document.getElementById("voiceMic")
-  .addEventListener("click", genesisStartMic);
+$("voiceMic").addEventListener("click",genesisStartMic);
 
-document.getElementById("voiceStopMic")
-  .addEventListener("click", () => {
-    if (genesisRecognition) {
-      genesisRecognition.stop();
-      genesisRecognition = null;
-    }
-    voiceStatus("Micrófono detenido.");
-  });
+$("voiceStopMic").addEventListener("click",() => {
+  if (genesisRecognition) {
+    try { genesisRecognition.stop(); } catch(e) {}
+    genesisRecognition = null;
+  }
+  voiceStatus("Micrófono detenido.");
+});
 
-document.getElementById("voiceReadLast")
-  .addEventListener("click", () => {
-    if (genesisLastReply) {
-      genesisSpeak(genesisLastReply);
-    } else {
-      voiceStatus("Todavía no hay respuestas para leer.");
-    }
-  });
+$("voiceReadLast").addEventListener("click",() => {
+  if (genesisLastReply) genesisSpeak(genesisLastReply);
+  else voiceStatus("Todavía no hay respuestas para leer.");
+});
 
-document.getElementById("voicePause")
-  .addEventListener("click", () => {
+$("voicePause").addEventListener("click",() => {
+  if ("speechSynthesis" in window) {
     window.speechSynthesis.pause();
     voiceStatus("Audio pausado.");
-  });
+  }
+});
 
-document.getElementById("voiceResume")
-  .addEventListener("click", () => {
+$("voiceResume").addEventListener("click",() => {
+  if ("speechSynthesis" in window) {
     window.speechSynthesis.resume();
     voiceStatus("Audio reanudado.");
-  });
-
-document.getElementById("voiceStop")
-  .addEventListener("click", () => {
-    window.speechSynthesis.cancel();
-    voiceStatus("Audio detenido.");
-  });
-
-/* Guardar y leer las respuestas del asistente */
-
-const originalAddMessage = addMessage;
-
-addMessage = function(text, who) {
-  originalAddMessage(text, who);
-
-  if (who === "bot") {
-    genesisLastReply = text;
-
-    const auto = document.getElementById("voiceAuto");
-
-    if (auto && auto.value === "on") {
-      genesisSpeak(text);
-    }
   }
-};
+});
 
-/* ===== FIN DEL SISTEMA DE VOZ ===== */
-  
-
-</main>
-
-<footer>
-  GENESIS IA · Base 2.0 · Las funciones dependen de proveedores, permisos y cuotas configuradas.
-</footer>
-
-<script>
-const API = "";
-
-const $ = id => document.getElementById(id);
-
-let history = [];
-
-try {
-  history = JSON.parse(localStorage.getItem("genesisChatHistory") || "[]");
-  if (!Array.isArray(history)) history = [];
-} catch {
-  history = [];
-}
-
-function setStatus(id,text,isError=false) {
-  const el = $(id);
-  el.textContent = text;
-  el.classList.toggle("error",isError);
-}
-
-function showTab(name) {
-  document.querySelectorAll(".tab").forEach(b =>
-    b.classList.toggle("active",b.dataset.tab===name)
-  );
-
-  document.querySelectorAll(".panel").forEach(p =>
-    p.classList.toggle("active",p.id==="panel-"+name)
-  );
-}
-
-document.querySelectorAll(".tab").forEach(b =>
-  b.addEventListener("click",()=>showTab(b.dataset.tab))
-);
-
-function renderHistory() {
-  const box = $("messages");
-  box.innerHTML = "";
-
-  if (!history.length) {
-    const welcome = document.createElement("div");
-    welcome.className = "msg bot";
-    welcome.textContent = "¡Hola! Soy Génesis IA. ¿Qué te gustaría hacer hoy?";
-    box.appendChild(welcome);
-  } else {
-    history.forEach(m => {
-      addMessage(m.content,m.role==="user"?"user":"bot");
-    });
-  }
-
-  box.scrollTop = box.scrollHeight;
-}
-
-function addMessage(text,who) {
-  const box = $("messages");
-  const div = document.createElement("div");
-
-  div.className = "msg "+who;
-  div.textContent = text;
-
-  box.appendChild(div);
-  box.scrollTop = box.scrollHeight;
-}
+$("voiceStop").addEventListener("click",() => {
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  voiceStatus("Audio detenido.");
+});
 
 renderHistory();
 
-$("newChat").addEventListener("click",()=>{
-  history=[];
+$("newChat").addEventListener("click",() => {
+  history = [];
   localStorage.removeItem("genesisChatHistory");
+  genesisLastReply = "";
   renderHistory();
   setStatus("chatStatus","");
 });
 
-$("chatForm").addEventListener("submit",async e=>{
+$("chatForm").addEventListener("submit",async e => {
   e.preventDefault();
 
-  const message=$("chatInput").value.trim();
-  if(!message)return;
+  const message = $("chatInput").value.trim();
+  if (!message) return;
 
   history.push({role:"user",content:message});
   addMessage(message,"user");
-
-  $("chatInput").value="";
-  $("sendButton").disabled=true;
-  $("sendButton").textContent="Pensando…";
-
+  $("chatInput").value = "";
+  $("sendButton").disabled = true;
+  $("sendButton").textContent = "Pensando…";
   setStatus("chatStatus","GENESIS IA está preparando una respuesta…");
 
   try {
-    const r=await fetch(API+"/api/chat",{
+    const r = await fetch(API+"/api/chat",{
       method:"POST",
       headers:{"Content-Type":"application/json"},
       body:JSON.stringify({messages:history})
     });
 
-    const data=await r.json();
-
-    if(!r.ok)throw new Error(data.error||"Error del servidor");
-    if(typeof data.reply!=="string")throw new Error("El servidor no devolvió una respuesta válida.");
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error || "Error del servidor");
+    if (typeof data.reply !== "string") throw new Error("El servidor no devolvió una respuesta válida.");
 
     history.push({role:"assistant",content:data.reply});
-
-    localStorage.setItem(
-      "genesisChatHistory",
-      JSON.stringify(history.slice(-40))
-    );
+    localStorage.setItem("genesisChatHistory",JSON.stringify(history.slice(-40)));
 
     addMessage(data.reply,"bot");
+    genesisLastReply = data.reply;
+
+    if ($("voiceAuto").value === "on") {
+      genesisSpeak(data.reply);
+    }
+
     setStatus("chatStatus","");
 
   } catch(err) {
     history.pop();
     setStatus("chatStatus","No se pudo responder: "+err.message,true);
   } finally {
-    $("sendButton").disabled=false;
-    $("sendButton").textContent="Enviar";
+    $("sendButton").disabled = false;
+    $("sendButton").textContent = "Enviar";
   }
 });
 
 async function generateImageLike(endpoint,promptId,buttonId,statusId,outputId,filename) {
+  const prompt = $(promptId).value.trim();
 
-  const prompt=$(promptId).value.trim();
-
-  if(!prompt) {
+  if (!prompt) {
     setStatus(statusId,"Escribí una descripción primero.",true);
     return;
   }
 
-  const button=$(buttonId);
-
-  button.disabled=true;
-  button.textContent="Generando…";
-
-  $(outputId).innerHTML="";
-
+  const button = $(buttonId);
+  button.disabled = true;
+  button.textContent = "Generando…";
+  $(outputId).innerHTML = "";
   setStatus(statusId,"La generación puede tardar un poco. No cierres esta pantalla.");
 
   try {
-    const r=await fetch(API+endpoint,{
+    const r = await fetch(API+endpoint,{
       method:"POST",
       headers:{"Content-Type":"application/json"},
       body:JSON.stringify({prompt})
     });
 
-    const data=await r.json();
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error || "Error de generación");
+    if (!data.image) throw new Error("El servidor no devolvió una imagen.");
 
-    if(!r.ok)throw new Error(data.error||"Error de generación");
-    if(!data.image)throw new Error("El servidor no devolvió una imagen.");
+    const url = `data:${data.mimeType || "image/png"};base64,${data.image}`;
+    const img = document.createElement("img");
+    img.src = url;
+    img.alt = prompt;
 
-    const url=`data:${data.mimeType||"image/png"};base64,${data.image}`;
-
-    const img=document.createElement("img");
-    img.src=url;
-    img.alt=prompt;
-
-    const link=document.createElement("a");
-    link.className="download";
-    link.href=url;
-    link.download=filename;
-    link.textContent="Descargar imagen";
+    const link = document.createElement("a");
+    link.className = "download";
+    link.href = url;
+    link.download = filename;
+    link.textContent = "Descargar imagen";
 
     $(outputId).append(img,link);
-
     setStatus(statusId,"¡Listo! Tu creación está preparada.");
 
   } catch(err) {
     setStatus(statusId,err.message,true);
   } finally {
-    button.disabled=false;
-    button.textContent=buttonId==="makeSticker"?"Crear sticker":"Generar imagen";
+    button.disabled = false;
+    button.textContent = buttonId==="makeSticker" ? "Crear sticker" : "Generar imagen";
   }
 }
 
-$("makeImage").addEventListener("click",()=>{
-  generateImageLike(
-    "/api/generate-image",
-    "imagePrompt",
-    "makeImage",
-    "imageStatus",
-    "imageOutput",
-    "genesis-imagen.png"
-  );
+$("makeImage").addEventListener("click",() => {
+  generateImageLike("/api/generate-image","imagePrompt","makeImage","imageStatus","imageOutput","genesis-imagen.png");
 });
 
-$("makeSticker").addEventListener("click",()=>{
-  generateImageLike(
-    "/api/generate-sticker",
-    "stickerPrompt",
-    "makeSticker",
-    "stickerStatus",
-    "stickerOutput",
-    "genesis-sticker.png"
-  );
+$("makeSticker").addEventListener("click",() => {
+  generateImageLike("/api/generate-sticker","stickerPrompt","makeSticker","stickerStatus","stickerOutput","genesis-sticker.png");
 });
 
-$("makeMusic").addEventListener("click",async()=>{
+$("makeMusic").addEventListener("click",async() => {
+  const prompt = $("musicPrompt").value.trim();
 
-  const prompt=$("musicPrompt").value.trim();
-
-  if(!prompt) {
+  if (!prompt) {
     setStatus("musicStatus","Describí la música que querés crear.",true);
     return;
   }
 
-  const button=$("makeMusic");
-
-  button.disabled=true;
-  button.textContent="Componiendo…";
-
-  $("musicOutput").innerHTML="";
-
+  const button = $("makeMusic");
+  button.disabled = true;
+  button.textContent = "Componiendo…";
+  $("musicOutput").innerHTML = "";
   setStatus("musicStatus","La generación musical puede tardar varios minutos.");
 
   try {
-    const r=await fetch(API+"/api/generate-music",{
+    const r = await fetch(API+"/api/generate-music",{
       method:"POST",
       headers:{"Content-Type":"application/json"},
       body:JSON.stringify({
@@ -723,29 +563,27 @@ $("makeMusic").addEventListener("click",async()=>{
       })
     });
 
-    const data=await r.json();
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error || "Error de generación musical");
+    if (!data.audio) throw new Error("El servidor no devolvió audio.");
 
-    if(!r.ok)throw new Error(data.error||"Error de generación musical");
-    if(!data.audio)throw new Error("El servidor no devolvió audio.");
+    const url = `data:${data.mimeType || "audio/mpeg"};base64,${data.audio}`;
+    const audio = document.createElement("audio");
+    audio.controls = true;
+    audio.src = url;
 
-    const url=`data:${data.mimeType||"audio/mpeg"};base64,${data.audio}`;
-
-    const audio=document.createElement("audio");
-    audio.controls=true;
-    audio.src=url;
-
-    const link=document.createElement("a");
-    link.className="download";
-    link.href=url;
-    link.download="genesis-musica.mp3";
-    link.textContent="Descargar música";
+    const link = document.createElement("a");
+    link.className = "download";
+    link.href = url;
+    link.download = "genesis-musica.mp3";
+    link.textContent = "Descargar música";
 
     $("musicOutput").append(audio,document.createElement("br"),link);
 
-    if(data.lyrics) {
-      const lyrics=document.createElement("p");
-      lyrics.className="msg bot";
-      lyrics.textContent=data.lyrics;
+    if (data.lyrics) {
+      const lyrics = document.createElement("p");
+      lyrics.className = "msg bot";
+      lyrics.textContent = data.lyrics;
       $("musicOutput").appendChild(lyrics);
     }
 
@@ -754,23 +592,19 @@ $("makeMusic").addEventListener("click",async()=>{
   } catch(err) {
     setStatus("musicStatus",err.message,true);
   } finally {
-    button.disabled=false;
-    button.textContent="Generar música";
+    button.disabled = false;
+    button.textContent = "Generar música";
   }
 });
 
 async function updateDate() {
   try {
-    const r=await fetch(API+"/api/date");
-
-    if(!r.ok)throw new Error("Fecha no disponible");
-
-    const d=await r.json();
-
-    $("dateLine").textContent=`${d.date} · ${d.time} · ${d.year}`;
-
+    const r = await fetch(API+"/api/date");
+    if (!r.ok) throw new Error("Fecha no disponible");
+    const d = await r.json();
+    $("dateLine").textContent = `${d.date} · ${d.time} · ${d.year}`;
   } catch {
-    $("dateLine").textContent=new Intl.DateTimeFormat("es-AR",{
+    $("dateLine").textContent = new Intl.DateTimeFormat("es-AR",{
       timeZone:"America/Argentina/Cordoba",
       dateStyle:"full",
       timeStyle:"medium"
@@ -781,10 +615,10 @@ async function updateDate() {
 updateDate();
 setInterval(updateDate,60000);
 </script>
-
 </body>
-</html>
+    </html>
 
+    
       
 
 
