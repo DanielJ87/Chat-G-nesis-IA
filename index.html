@@ -256,12 +256,10 @@ footer { text-align:center; color:#777d9d; font-size:12px; padding:20px; }
       <button type="button" class="secondary" id="voiceStopMic">⏹ Detener micrófono</button>
     </div>
 
-    
-<select id="voiceAuto">
-  <option value="off">Desactivada</option>
-  <option value="on" selected>Activada</option>
-</select>
-    
+    <select id="voiceAuto">
+      <option value="off">Desactivada</option>
+      <option value="on" selected>Activada</option>
+    </select>
 
     <label for="voiceSelect" class="small">Elegir voz</label>
     <select id="voiceSelect">
@@ -329,12 +327,10 @@ document.querySelectorAll(".tab").forEach(tab => {
     switchPanel(tab.dataset.panel);
   });
 });
-  </script>
+</script>
 
-  <script>
-/* ================================
-   SISTEMA DE CHAT
-================================ */
+<script>
+/* SISTEMA DE CHAT */
 
 function addMessage(text, type) {
   const messages = $("messages");
@@ -422,9 +418,7 @@ $("chatForm").addEventListener("submit", async (event) => {
   }
 });
 
-/* ================================
-   FECHA Y HORA
-================================ */
+/* FECHA Y HORA */
 
 async function loadDate() {
   try {
@@ -443,12 +437,10 @@ async function loadDate() {
 }
 
 loadDate();
-  </script>
+</script>
 
-  <script>
-/* ================================
-   SISTEMA DE VOCES
-================================ */
+<script>
+/* SISTEMA DE VOCES */
 
 function genesisLoadVoices() {
   if (!("speechSynthesis" in window)) {
@@ -537,20 +529,20 @@ function genesisSpeak(text) {
   window.speechSynthesis.speak(utterance);
 }
 
-/* Cargar las voces del dispositivo */
+/* CARGAR VOCES */
 
 if ("speechSynthesis" in window) {
   genesisLoadVoices();
   window.speechSynthesis.onvoiceschanged = genesisLoadVoices;
 }
 
-/* Probar voz */
+/* PROBAR VOZ */
 
 $("voiceTest").addEventListener("click", () => {
-  genesisSpeak("Hola, soy Genesis.Esta es una prueba de mi voz.");
+  genesisSpeak("Hola, soy Genesis. Esta es una prueba de mi voz.");
 });
 
-/* Escuchar última respuesta */
+/* ESCUCHAR ÚLTIMA RESPUESTA */
 
 $("voiceReadLast").addEventListener("click", () => {
   if (genesisLastReply) {
@@ -560,7 +552,7 @@ $("voiceReadLast").addEventListener("click", () => {
   }
 });
 
-/* Controles de reproducción */
+/* CONTROLES DE REPRODUCCIÓN */
 
 $("voicePause").addEventListener("click", () => {
   if ("speechSynthesis" in window) {
@@ -582,12 +574,10 @@ $("voiceStop").addEventListener("click", () => {
     showStatus("voiceStatus", "Audio detenido.");
   }
 });
-  </script>
+</script>
 
-  <script>
-/* ================================
-   RECONOCIMIENTO DE VOZ
-================================ */
+<script>
+/* RECONOCIMIENTO DE VOZ */
 
 function genesisStartMic() {
   if (!SpeechAPI) {
@@ -627,6 +617,7 @@ function genesisStartMic() {
 
       if (result.isFinal) {
         finalTranscript += words + " ";
+        interimTranscript = "";
       } else {
         interimTranscript = words;
       }
@@ -647,14 +638,14 @@ function genesisStartMic() {
   };
 
   genesisRecognition.onend = () => {
+    if (recognitionHadError) return;
+
     const spokenText =
       (finalTranscript || interimTranscript || input.value).trim();
 
     if (!spokenText) {
-      if (!recognitionHadError) {
-        showStatus("voiceStatus",
-          "No recibí ninguna frase. Intentá nuevamente.", true);
-      }
+      showStatus("voiceStatus",
+        "No recibí ninguna frase. Intentá nuevamente.", true);
       return;
     }
 
@@ -697,86 +688,10 @@ $("startMic").addEventListener("click", genesisStartMic);
 $("voiceMic").addEventListener("click", genesisStartMic);
 $("stopMic").addEventListener("click", genesisStopMic);
 $("voiceStopMic").addEventListener("click", genesisStopMic);
+</script>
 
-  </script>
-
-  if (genesisRecognition) {
-    try { genesisRecognition.abort(); } catch (error) {}
-  }
-
-  genesisRecognition = new SpeechAPI();
-  genesisRecognition.lang = "es-AR";
-  genesisRecognition.continuous = false;
-  genesisRecognition.interimResults = true;
-  genesisRecognition.maxAlternatives = 1;
-
-  let finalTranscript = "";
-  let recognitionHadError = false;
-
-  genesisRecognition.onstart = () => {
-    showStatus("voiceStatus", "Te estoy escuchando...");
-  };
-
-  genesisRecognition.onresult = (event) => {
-    let interim = "";
-    finalTranscript = "";
-
-    for (let i = 0; i < event.results.length; i++) {
-      const result = event.results[i];
-      const words = result[0].transcript || "";
-
-      if (result.isFinal) {
-        finalTranscript += words + " ";
-      } else {
-        interim += words;
-      }
-    }
-
-    $("chatInput").value =
-      (finalTranscript + interim).trim();
-  };
-
-  genesisRecognition.onerror = (event) => {
-    recognitionHadError = true;
-    showStatus(
-      "voiceStatus",
-      "Error de micrófono: " + event.error,
-      true
-    );
-  };
-
-  genesisRecognition.onend = () => {
-    if (recognitionHadError) return;
-
-    const spokenText = finalTranscript.trim();
-
-    if (!spokenText) {
-      showStatus("voiceStatus", "No recibí una frase completa. Intentá nuevamente.", true);
-      return;
-    }
-
-    $("chatInput").value = spokenText;
-    showStatus("voiceStatus", "Enviando mensaje a GENESIS...");
-    $("chatForm").requestSubmit();
-  };
-
-  try {
-    genesisRecognition.start();
-  } catch (error) {
-    showStatus("voiceStatus", "No se pudo iniciar el micrófono.", true);
-  }
-}
-
-function genesisStopMic() {
-  if (genesisRecognition) {
-    try { genesisRecognition.stop(); } catch (error) {}
-  }
-}
-
-$("startMic").addEventListener("click", genesisStartMic);
-$("voiceMic").addEventListener("click", genesisStartMic);
-$("stopMic").addEventListener("click", genesisStopMic);
-$("voiceStopMic").addEventListener("click", genesisStopMic);
+</body>
+  </html>
 
     
 
