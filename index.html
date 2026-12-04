@@ -325,12 +325,77 @@ function renderHistory() {
 function voiceStatus(message,isError=false) {
   setStatus("voiceStatus",message,isError);
 }
+function genesisLoadVoices() {
+  if (!("speechSynthesis" in window)) return;
+
+  const select = $("voiceSelect");
+
+  function load() {
+    const voices = window.speechSynthesis.getVoices();
+    const spanish = voices.filter(v =>
+      v.lang.toLowerCase().startsWith("es")
+    );
+
+    select.innerHTML = "";
+
+    if (!spanish.length) {
+      select.innerHTML =
+        '<option value="">Voz predeterminada del dispositivo</option>';
+      return;
+    }
+
+    spanish.forEach((voice, index) => {
+      const option = document.createElement("option");
+      option.value = index;
+      option.textContent = voice.name + " (" + voice.lang + ")";
+      select.appendChild(option);
+    });
+  }
+
+  load();
+  window.speechSynthesis.onvoiceschanged = load;
+}
 
 function genesisSpeak(text) {
-  if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
-    voiceStatus("Tu navegador no admite lectura de voz. Probá con Chrome.",true);
+  if (!("speechSynthesis" in window)) {
+    voiceStatus("Tu navegador no admite lectura de voz.", true);
     return;
   }
+
+  window.speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(text);
+  const voices = window.speechSynthesis.getVoices();
+  const spanish = voices.filter(v =>
+    v.lang.toLowerCase().startsWith("es")
+  );
+
+  const selected = $("voiceSelect").value;
+  const voice = selected !== "" ? spanish[Number(selected)] : null;
+
+  if (voice) speech.voice = voice;
+  else speech.lang = "es-AR";
+
+  speech.rate = Number($("voiceRate").value) || 1;
+  speech.pitch = 1;
+
+  speech.onstart = () =>
+    voiceStatus("GENESIS IA está hablando...");
+
+  speech.onend = () =>
+    voiceStatus("Respuesta terminada.");
+
+  speech.onerror = () =>
+    voiceStatus("Error al reproducir la voz.", true);
+
+  window.speechSynthesis.speak(speech);
+}
+
+genesisLoadVoices();
+
+$("voiceTest").addEventListener("click", () => {
+  genesisSpeak("Hola, soy GENESIS IA. Estoy lista para conversar con vos.");
+});
 
   window.speechSynthesis.cancel();
 
@@ -467,10 +532,27 @@ $("chatForm").addEventListener("submit",async e => {
 
     addMessage(data.reply,"bot");
     genesisLastReply = data.reply;
+<div style="height:14px"></div>
 
-    if ($("voiceAuto").value === "on") {
-      genesisSpeak(data.reply);
-    }
+<label class="small" for="voiceSelect">Elegir voz de GENESIS IA</label>
+<select id="voiceSelect">
+  <option value="">Cargando voces...</option>
+</select>
+
+<div style="height:12px"></div>
+
+<label class="small" for="voiceRate">Velocidad de voz</label>
+<select id="voiceRate">
+  <option value="0.85">Lenta</option>
+  <option value="1" selected>Normal</option>
+  <option value="1.15">Rápida</option>
+</select>
+
+<div class="actions">
+  <button id="voiceTest">🔊 Probar voz</button>
+</div>
+    
+    
 
     setStatus("chatStatus","");
 
