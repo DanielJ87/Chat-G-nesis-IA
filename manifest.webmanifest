@@ -1,0 +1,13 @@
+{
+  "id": "genesis-ia",
+  "name": "GENESIS IA",
+  "short_name": "GENESIS",
+  "description": "Tu asistente personal creativo",
+  "lang": "es-AR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0e1020",
+  "theme_color": "#111426"
+}
