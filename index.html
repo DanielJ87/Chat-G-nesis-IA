@@ -148,8 +148,19 @@ footer { text-align:center; color:#777d9d; font-size:12px; padding:20px; }
   #messages { height:300px; }
 }
 </style>
-</head>
+</head><meta name="theme-color" content="#111426">
+<link rel="manifest" href="/manifest.webmanifest">
 
+  <script>
+// REGISTRO DE LA APLICACIÓN OFFLINE
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/service-worker.js")
+      .then(() => console.log("GENESIS IA: modo PWA preparado"))
+      .catch(error => console.error("Error PWA:", error));
+  });
+}
+  </script>
 <body>
 <header>
   <h1>✧ GENESIS IA</h1>
@@ -300,6 +311,38 @@ const $ = (id) => document.getElementById(id);
 let chatHistory = [];
 let genesisLastReply = "";
 let genesisRecognition = null;
+  // HISTORIAL LOCAL DE GENESIS IA
+const GENESIS_HISTORY_KEY = "genesis_ia_chat_history_v1";
+
+function genesisSaveHistory() {
+  try {
+    localStorage.setItem(
+      GENESIS_HISTORY_KEY,
+      JSON.stringify(chatHistory.slice(-100))
+    );
+  } catch (error) {
+    console.warn("No se pudo guardar el historial:", error);
+  }
+}
+
+function genesisLoadHistory() {
+  try {
+    const saved = localStorage.getItem(GENESIS_HISTORY_KEY);
+    const parsed = saved ? JSON.parse(saved) : [];
+
+    if (Array.isArray(parsed)) {
+      chatHistory = parsed
+        .filter(item =>
+          item &&
+          ["user", "assistant"].includes(item.role) &&
+          typeof item.content === "string"
+        )
+        .slice(-100);
+    }
+  } catch (error) {
+    chatHistory = [];
+  }
+  }
 
 const SpeechAPI =
   window.SpeechRecognition ||
@@ -333,6 +376,30 @@ document.querySelectorAll(".tab").forEach(tab => {
 /* SISTEMA DE CHAT */
 
 function addMessage(text, type) {
+  $("newChat").addEventListener("click", () => {
+    // RECUPERAR CONVERSACIONES AL ABRIR GENESIS
+genesisLoadHistory();
+
+if (chatHistory.length > 0) {
+  $("messages").innerHTML = "";
+
+  chatHistory.forEach(item => {
+    addMessage(
+      item.content,
+      item.role === "user" ? "user" : "bot"
+    );
+  });
+
+  chatHistory = [];
+genesisLastReply = "";
+genesisSaveHistory();
+    .reverse()
+    .find(item => item.role === "assistant");
+
+  if (lastAssistant) {
+    genesisLastReply = lastAssistant.content;
+  }
+  }
   const messages = $("messages");
   const message = document.createElement("div");
 
@@ -347,7 +414,7 @@ $("newChat").addEventListener("click", () => {
   chatHistory = [];
   genesisLastReply = "";
   $("messages").innerHTML =
-    '<div class="msg bot">¡Hola! Soy GENESIS IA. ¿En qué puedo ayudarte?</div>';
+    '<div class="msg bot">¡Hola! Soy GENESIS. ¿En qué puedo ayudarte?</div>';
   showStatus("chatStatus", "Nuevo chat iniciado.");
 });
 
@@ -366,6 +433,7 @@ $("chatForm").addEventListener("submit", async (event) => {
     role: "user",
     content: message
   });
+  genesisSaveHistory();
 
   $("sendButton").disabled = true;
   showStatus("chatStatus", "GENESIS está pensando...");
