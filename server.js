@@ -20,19 +20,26 @@ app.get("/health", (req, res) => {
   res.json({
     status: "ok",
     service: "GENESIS IA",
-    version: "2.0.0-base",
+    version: "2.1.0-realtime",
     date: new Date().toISOString(),
     aiConfigured: Boolean(GEMINI_API_KEY)
   });
 });
 
-// Capacidades declaradas: no anunciamos como activas funciones sin proveedor conectado.
 app.get("/api/capabilities", (req, res) => {
   res.json({
-    chat: { status: GEMINI_API_KEY ? "configured" : "needs_api_key" },
-    images: { status: GEMINI_API_KEY ? "provider_configured_check_model_access" : "needs_api_key" },
-    stickers: { status: GEMINI_API_KEY ? "provider_configured_check_model_access" : "needs_api_key" },
-    music: { status: GEMINI_API_KEY ? "provider_configured_check_model_access" : "needs_api_key" },
+    chat: {
+      status: GEMINI_API_KEY ? "configured_realtime_search" : "needs_api_key"
+    },
+    images: {
+      status: GEMINI_API_KEY ? "provider_configured_check_model_access" : "needs_api_key"
+    },
+    stickers: {
+      status: GEMINI_API_KEY ? "provider_configured_check_model_access" : "needs_api_key"
+    },
+    music: {
+      status: GEMINI_API_KEY ? "provider_configured_check_model_access" : "needs_api_key"
+    },
     video: { status: "integration_pending" },
     voice: { status: "integration_pending" },
     offline: { status: "local_chat_history_only" }
@@ -66,7 +73,6 @@ function requireKey(res) {
     });
     return false;
   }
-
   return true;
 }
 
@@ -76,11 +82,15 @@ function cleanPrompt(value, max = 1200) {
     : "";
 }
 
-async function callInteractions(model, input, responseFormat) {
+async function callInteractions(model, input, responseFormat, tools) {
   const body = { model, input };
 
   if (responseFormat) {
     body.response_format = responseFormat;
+  }
+
+  if (tools) {
+    body.tools = tools;
   }
 
   const response = await fetch(
@@ -89,8 +99,7 @@ async function callInteractions(model, input, responseFormat) {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "x-goog-api-key": GEMINI_API_KEY,
-        "Api-Revision": "2026-05-20"
+        "x-goog-api-key": GEMINI_API_KEY
       },
       body: JSON.stringify(body)
     }
@@ -130,7 +139,35 @@ function getGeneratedOutput(data, type) {
   return null;
 }
 
-// CHAT INTELIGENTE
+// EXTRAER FUENTES DE INTERNET
+
+function getSources(data) {
+  const sources = [];
+
+  for (const step of data.steps || []) {
+    if (step.type !== "model_output") continue;
+
+    for (const item of step.content || []) {
+      for (const annotation of item.annotations || []) {
+        if (
+          annotation.type === "url_citation" &&
+          annotation.url
+        ) {
+          sources.push({
+            title: annotation.title || "Fuente consultada",
+            url: annotation.url
+          });
+        }
+      }
+    }
+  }
+
+  return sources.filter((source, index, array) =>
+    array.findIndex(item => item.url === source.url) === index
+  );
+}
+
+// CHAT CON BÚSQUEDA EN INTERNET
 
 app.post("/api/chat", async (req, res) => {
   try {
@@ -140,36 +177,62 @@ app.post("/api/chat", async (req, res) => {
       ? req.body.messages
       : [];
 
-    const contents = messages
+    const validMessages = messages
       .filter(m =>
         m && ["user", "assistant"].includes(m.role)
       )
       .slice(-20)
       .map(m => ({
-        role: m.role === "assistant" ? "model" : "user",
-        parts: [{
-          text: String(m.content || "").slice(0, 8000)
-        }]
+        role: m.role === "assistant" ? "Génesis IA" : "Usuario",
+        content: String(m.content || "").slice(0, 8000)
       }))
-      .filter(m => m.parts[0].text.trim());
+      .filter(m => m.content.trim());
 
-    if (!contents.length) {
+    if (!validMessages.length) {
       return res.status(400).json({
         error: "No recibí ningún mensaje."
       });
     }
 
-    const response = await ai.models.generateContent({
-      model: "gemini-3.5-flash-lite",
-      contents
-    });
+    const conversation = validMessages
+      .map(m => `${m.role}: ${m.content}`)
+      .join("\n\n");
+
+    const prompt =
+      "Sos GENESIS IA, un asistente inteligente que responde en español. " +
+      "Ayudá al usuario con claridad y precisión. " +
+      "Cuando la pregunta requiera información actual, noticias, precios, " +
+      "clima, resultados o acontecimientos recientes, utilizá Google Search " +
+      "para consultar información de Internet. No inventes resultados ni fuentes. " +
+      "Si consultás Internet, explicá la información encontrada y utilizá " +
+      "las fuentes disponibles. Si no podés verificar algo, decilo claramente.\n\n" +
+      "Conversación:\n" + conversation;
+
+    const data = await callInteractions(
+      "gemini-3.8-flash",
+      prompt,
+      null,
+      [{ type: "google_search" }]
+    );
+
+    const reply = data.output_text ||
+      (data.steps || [])
+        .filter(step => step.type === "model_output")
+        .flatMap(step => step.content || [])
+        .filter(item => item.type === "text")
+        .map(item => item.text || "")
+        .join("\n") ||
+      "Gemini no devolvió texto.";
 
     return res.json({
-      reply: response.text || "Gemini no devolvió texto."
+      reply,
+      sources: getSources(data),
+      realtime: true,
+      model: "gemini-3.8-flash"
     });
 
   } catch (error) {
-    console.error("Error Gemini:", error);
+    console.error("Error en chat de GENESIS IA:", error);
 
     return res.status(500).json({
       error: error.message || "Error al comunicarse con Gemini."
@@ -240,9 +303,9 @@ app.post("/api/generate-sticker", async (req, res) => {
     }
 
     const stickerPrompt =
-      `Diseñá un único sticker original, estilo ilustración limpia y expresiva, ` +
-      `sujeto centrado, contorno blanco grueso tipo pegatina, sin texto salvo que se solicite, ` +
-      `sin marcos ni elementos de interfaz. Fondo simple y uniforme. ` +
+      "Diseñá un único sticker original, estilo ilustración limpia y expresiva, " +
+      "sujeto centrado, contorno blanco grueso tipo pegatina, sin texto salvo que se solicite, " +
+      "sin marcos ni elementos de interfaz. Fondo simple y uniforme. " +
       `Descripción: ${prompt}`;
 
     const data = await callInteractions(
@@ -306,7 +369,7 @@ app.post("/api/generate-music", async (req, res) => {
       `${direction} ` +
       `Estilo musical: ${style || "a elección según la descripción"}. ` +
       `Idea y detalles: ${prompt}. ` +
-      `No imitar la voz de artistas reales ni copiar canciones existentes.`;
+      "No imitar la voz de artistas reales ni copiar canciones existentes.";
 
     const data = await callInteractions(
       "lyria-3.5",
