@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+lo<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
@@ -1165,8 +1165,27 @@ $("voiceResume").addEventListener("click", () => {
 });
 
 $("voiceStop").addEventListener("click", () => {
-  if ("speechSynthesis" in window.speechSynthesis.cancel();
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
 });
+
+$("stopMic").addEventListener("click", () => {
+  if (window.genesisRecognition) {
+    window.genesisRecognition.stop();
+  }
+});
+
+$("voiceStopMic").addEventListener("click", () => {
+  if (window.genesisRecognition) {
+    window.genesisRecognition.stop();
+  }
+});
+
+loadDate();
+</script>
+</body>
+</html>
 
 
        
