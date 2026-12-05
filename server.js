@@ -7,6 +7,17 @@ const PORT = process.env.PORT || 10000;
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 
 app.use(express.json({ limit: "2mb" }));
+// ARCHIVOS PARA INSTALAR GENESIS IA Y USARLA SIN CONEXION
+app.get("/manifest.webmanifest", (req, res) => {
+  res.setHeader("Content-Type", "application/manifest+json");
+  res.sendFile(path.join(process.cwd(), "manifest.webmanifest"));
+});
+
+app.get("/service-worker.js", (req, res) => {
+  res.setHeader("Content-Type", "application/javascript");
+  res.setHeader("Cache-Control", "no-cache");
+  res.sendFile(path.join(process.cwd(), "service-worker.js"));
+});
 
 app.get("/", (req, res) => {
   res.sendFile(path.join(process.cwd(), "index.html"));
