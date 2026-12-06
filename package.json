@@ -1,15 +1,528 @@
+Versión estable 4.0 · Asistente personal multi-IA
+
+Chat inteligente
+Elegí una IA o usá el modo automático con respaldo.
+＋ Nuevo chat
+Proveedor de inteligencia artificial
+
+Automático · no configurado
+No se detectaron claves API en el servidor.
+Hola
+¡Hola! ¿En qué puedo ayudarte hoy?
+Podés cantarme una canciin
+¡Claro! No puedo reproducir audio, pero sí puedo compartir la letra de una canción y acompañarla con una “melodía” escrita en notación sencilla para que puedas cantarla tú mismo. Aquí tienes una versión corta y alegre de la canción popular **“Cielito Lindo”**, que suele cantarse en tono de G mayor (sol) – ¡ideal para levantar el ánimo!
+
+---
+
+## 🎶 Cielito Lindo (versión simplificada)
+
+**Tonalidad:** G mayor  
+**Tempo:** 120 bpm (moderado)  
+**Compás:** 4/4  
+
+**Acordes básicos** (para guitarra o piano):  
+
+| Compás | Acorde | Notas (para cantar) |
+|--------|--------|---------------------|
+| 1‑2    | G      | **¡De** **e** **-** |
+| 3‑4    | D      | **-** **a** **-** |
+| 5‑6    | G      | **-** **-** **-** |
+| 7‑8    | C      | **¡De** **e** **-** |
+| 9‑10   | G      | **-** **-** **-** |
+| 11‑12  | D      | **¡Ay!** **-** |
+
+*(Los guiones indican la duración de cada sílaba; la métrica original es 6/8, pero aquí la adaptamos a 4/4 para simplificar la lectura.)*
+
+### Letra (estrofa y coro)
+
+```
+¡De- e- (G)          de- a- (D)           de- - (G)      !  
+Ay, ay, ay, ay,   
+¡De- e- (C)          de- - (G)          ¡Ay! (D)  
+
+Cielito lindo,   
+¡De- e- (G)          de- a- (D)           de- - (G)   
+que sí, sí, sí,   
+¡De- e- (C)          de- - (G)          ¡Ay! (D)  
+
+¡De- e- (G)          de- a- (D)           de- - (G)   
+canta- rán- (C)     los- los- (G)   pá- ja- (D)   
+```
+
+**Versión completa (estilo tradicional)**  
+*(si prefieres la letra completa, aquí tienes la versión clásica:)*
+
+```
+De la sierra morena,
+cielito lindo,
+¡Ay, ay, ay, ay!
+Canta, canta la luna
+canta la brisa
+¡Ay, ay, ay, ay!
+
+Yo no sé qué me pasa,
+cielito lindo,
+¡Ay, ay, ay, ay!
+Que al verte yo me vuelvo
+casi un niño,
+¡Ay, ay, ay, ay!
+```
+
+---
+
+### Cómo cantarla
+
+1. **Empieza con el acorde de G** y marca la primera sílaba “¡De-” con un pulso firme.  
+2. **Sigue el patrón de acordes** (G – D – G – C – G – D) mientras vas diciendo la letra.  
+3. **Mantén el ritmo**: cada compás tiene cuatro tiempos; las sílabas “¡Ay!” suelen ocupar dos tiempos (una mitad del compás).  
+4. **Añade el “coro”** (¡Ay, ay, ay, ay!) con un pequeño “corte” melódico, subiendo la voz al final del “ay”.
+
+Si tocas guitarra, puedes usar una **rasgueada simple**: abajo‑arriba‑abajo‑arriba (D‑D‑U‑U‑D‑U) para los compases de G y D, y una rasgueada similar para C.
+
+---
+
+### Opción: canción original
+
+Si prefieres algo totalmente nuevo, aquí tienes una mini‑canción que acabo de crear:
+
+**Título:** *Sol de la tarde*  
+
+```
+G               D
+El sol se despide en el horizonte,  
+G               C
+pinta de oro el cielo y la gente.  
+G               D
+Cierro los ojos, siento la brisa,  
+G                D   G
+y canto al día que se va.  
+
+Coro:  
+C               G
+¡Oh, luz que alumbra mi caminar,  
+D                G
+lleva mi voz a soñar!  
+C               G
+Baila la vida, vibra el corazón,  
+D          G
+¡canta conmigo esta canción!
+```
+
+¡Puedes probar cualquiera de las dos! Si quieres otra canción, una letra diferente o más acordes, solo avísame. 🎤✨
+Podés crear un archivo así pongo el servicio de GROQ console
+¡Claro! Te paso un archivo **.groq** listo para que lo pegues en la consola de **GROQ** (por ejemplo, en el Playground de Sanity o en tu propio entorno).  
+El query devuelve la letra completa de la canción *“Cielito Lindo”* y, opcionalmente, los acordes que la acompañan. Todo está estructurado en un objeto JSON para que sea fácil de consumir desde tu aplicación.
+
+---
+
+## Archivo: `cancion-cielito-lindo.groq`
+
+```groq
+// ----------------------------------------------------------
+//  Canción: Cielito Lindo (versión simplificada)
+//  Output: objeto JSON con letra, acordes y métricas
+// ----------------------------------------------------------
+
 {
-  "name": "genesis-ia",
-  "version": "4.0.0",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "start": "node server.js"
-  },
-  "engines": {
-    "node": ">=18.17.0"
-  },
-  "dependencies": {
-    "express": "^4.21.2"
-  }
+  "titulo": "Cielito Lindo",
+  "autor": "Versión popular (dominio público)",
+  "tonalidad": "G mayor",
+  "tempo_bpm": 120,
+  "compas": "4/4",
+  "acordes": [
+    { "compas": 1, "acorde": "G",  "notas": ["G","B","D"] },
+    { "compas": 2, "acorde": "D",  "notas": ["D","F#","A"] },
+    { "compas": 3, "acorde": "G",  "notas": ["G","B","D"] },
+    { "compas": 4, "acorde": "C",  "notas": ["C","E","G"] },
+    { "compas": 5, "acorde": "G",  "notas": ["G","B","D"] },
+    { "compas": 6, "acorde": "D",  "notas": ["D","F#","A"] }
+  ],
+  "letra": [
+    // Verso 1
+    {
+      "linea": "De la sierra morena,",
+      "acorde": "G"
+    },
+    {
+      "linea": "cielito lindo,",
+      "acorde": "G"
+    },
+    {
+      "linea": "¡Ay, ay, ay, ay!",
+      "acorde": "D"
+    },
+
+    // Verso 2
+    {
+      "linea": "Canta, canta la luna",
+      "acorde": "G"
+    },
+    {
+      "linea": "canta la brisa,",
+      "acorde": "G"
+    },
+    {
+      "linea": "¡Ay, ay, ay, ay!",
+      "acorde": "D"
+    },
+
+    // Verso 3 (opcional)
+    {
+      "linea": "Yo no sé qué me pasa,",
+      "acorde": "G"
+    },
+    {
+      "linea": "cielito lindo,",
+      "acorde": "G"
+    },
+    {
+      "linea": "¡Ay, ay, ay, ay!",
+      "acorde": "D"
+    },
+
+    // Estribillo (repetir según prefieras)
+    {
+      "linea": "Canta la gente, canta el viento,",
+      "acorde": "C"
+    },
+    {
+      "linea": "canta el corazón,",
+      "acorde": "G"
+    },
+    {
+      "linea": "¡Ay, ay, ay, ay!",
+      "acorde": "D"
+    }
+  ],
+  "instrucciones": [
+    "1️⃣ Usa los acordes indicados para acompañar cada línea.",
+    "2️⃣ Mantén el compás 4/4 a 120 bpm.",
+    "3️⃣ El patrón de rasgueo recomendado es: D‑D‑U‑U‑D‑U (down‑down‑up‑up‑down‑up).",
+    "4️⃣ Si deseas una versión completa, repite el bloque 'letra' tantas veces como quieras."
+  ]
 }
+```
+
+### ¿Cómo usarlo en la consola de GROQ?
+
+1. **Abre el Playground** (https://www.sanity.io/exchange/groq-playground) o tu propia consola de Sanity.
+2. **Copia todo el contenido** del archivo anterior (incluyendo los comentarios `//` si te sirven para documentar).
+3. **Pega** el query en el área de edición y pulsa **Run**.
+4. El resultado será un objeto JSON con la estructura mostrada arriba, listo para ser consumido por tu front‑end, API o cualquier script que necesites.
+
+---
+
+## Variante mínima (solo letra)
+
+Si sólo quieres la letra sin los metadatos, usa este query más corto:
+
+```groq
+{
+  "titulo": "Cielito Lindo",
+  "letra": [
+    "De la sierra morena,",
+    "cielito lindo,",
+    "¡Ay, ay, ay, ay!",
+    "Canta, canta la luna",
+    "canta la brisa,",
+    "¡Ay, ay, ay, ay!",
+    "Yo no sé qué me pasa,",
+    "cielito lindo,",
+    "¡Ay, ay, ay, ay!"
+  ]
+}
+```
+
+---
+
+### Guardar el archivo
+
+1. Crea un nuevo archivo en tu proyecto llamado **`cancion-cielito-lindo.groq`**.  
+2. Pega el contenido del query (el de la versión completa o el minimalista).  
+3. Ya está listo para ser versionado con Git y usado en cualquier entorno que acepte consultas GROQ.
+
+¡Listo! Con esto podrás mostrar la canción desde cualquier cliente que soporte consultas GROQ. Si necesitas otro tipo de contenido (por ejemplo, una canción original, más acordes, o incluir anotaciones de ritmo), solo avísame y lo ajustamos. 🎤✨
+Que me crees un archivo así agrego más servicios disponibles para cuando no puedas constestar
+A continuación tienes un **archivo `.groq`** listo para que lo añadas a tu proyecto y, cuando el asistente no pueda responder directamente, puedas consultar los servicios de “fallback” que tienes disponibles.  
+El query devuelve un objeto JSON con la lista de servicios, sus datos de conexión y una breve guía de uso.
+
+---
+
+## Archivo: `fallback‑servicios.groq`
+
+```groq
+// ----------------------------------------------------------
+//  Catálogo de servicios de respaldo (fallback)
+//  Útil cuando la IA no tiene la información solicitada.
+//  Cada elemento incluye: nombre, descripción, URL base,
+//  método de autenticación y ejemplos de uso rápido.
+// ----------------------------------------------------------
+
+{
+  "catalogo_fallback": [
+    {
+      "nombre": "Wikipedia API",
+      "descripcion": "Enciclopedia libre con artículos en muchos idiomas. Ideal para definiciones, datos históricos y contexto general.",
+      "url_base": "https://en.wikipedia.org/w/api.php",
+      "metodo_autenticacion": "Sin autenticación (uso público, respetar límite de peticiones)",
+      "ejemplo_peticion": {
+        "accion": "obtener resumen de artículo",
+        "url_completa": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts&exintro&explaintext&format=json&titles=Inteligencia_artificial",
+        "respuesta_esperada": "campo `extract` con el resumen del artículo."
+      }
+    },
+
+    {
+      "nombre": "Wolfram|Alpha API",
+      "descripcion": "Motor computacional que responde preguntas de matemática, ciencia, datos estadísticos, conversiones y más.",
+      "url_base": "https://api.wolframalpha.com/v2/query",
+      "metodo_autenticacion": "Clave de aplicación (`appId`) pasada como parámetro de query",
+      "ejemplo_peticion": {
+        "accion": "resolver ecuación cuadrática",
+        "url_completa": "https://api.wolframalpha.com/v2/query?input=solve+x^2-5x+6=0&format=plaintext&output=JSON&appid=TU_APP_ID",
+        "respuesta_esperada": "campo `pods` con la solución paso‑a‑paso."
+      }
+    },
+
+    {
+      "nombre": "OpenWeatherMap API",
+      "descripcion": "Datos meteorológicos actuales y pronósticos por ciudad o coordenadas.",
+      "url_base": "https://api.openweathermap.org/data/2.5",
+      "metodo_autenticacion": "Clave de API (`appid`) en la querystring",
+      "ejemplo_peticion": {
+        "accion": "clima actual en Buenos Aires",
+        "url_completa": "https://api.openweathermap.org/data/2.5/weather?q=Buenos%20Aires&units=metric&lang=es&appid=TU_API_KEY",
+        "respuesta_esperada": "campo `weather` y `main` con descripción y temperatura."
+      }
+    },
+
+    {
+      "nombre": "CurrencyLayer API",
+      "descripcion": "Cotizaciones de divisas en tiempo real y conversiones.",
+      "url_base": "http://api.currencylayer.com",
+      "metodo_autenticacion": "Clave de acceso (`access_key`) como parámetro",
+      "ejemplo_peticion": {
+        "accion": "tasa USD → EUR",
+        "url_completa": "http://api.currencylayer.com/live?access_key=TU_ACCESS_KEY&currencies=EUR&source=USD&format=1",
+        "respuesta_esperada": "campo `quotes` con la tasa `USDEUR`."
+      }
+    },
+
+    {
+      "nombre": "NewsAPI",
+      "descripcion": "Búsqueda de noticias recientes en múltiples fuentes y en varios idiomas.",
+      "url_base": "https://newsapi.org/v2",
+      "metodo_autenticacion": "Clave API (`apiKey`) en encabezado `X-Api-Key` o como querystring",
+      "ejemplo_peticion": {
+        "accion": "últimas noticias sobre IA",
+        "url_completa": "https://newsapi.org/v2/everything?q=inteligencia%20artificial&language=es&sortBy=publishedAt&apiKey=TU_API_KEY",
+        "respuesta_esperada": "array `articles` con título, descripción y URL."
+      }
+    },
+
+    {
+      "nombre": "Google Books API",
+      "descripcion": "Búsqueda de libros, obtención de metadatos y vistas previas.",
+      "url_base": "https://www.googleapis.com/books/v1",
+      "metodo_autenticacion": "Sin autenticación para búsquedas públicas (límite de 1 000 peticiones/día).",
+      "ejemplo_peticion": {
+        "accion": "buscar libros sobre aprendizaje automático",
+        "url_completa": "https://www.googleapis.com/books/v1/volumes?q=aprendizaje+autom%C3%A1tico&langRestrict=es&maxResults=5",
+        "respuesta_esperada": "campo `items` con título, autores y enlace a la vista previa."
+      }
+    }
+
+    // ---- Agrega más servicios aquí siguiendo la misma estructura ----
+  ],
+
+  // Información adicional para que tu código pueda decidir cuál usar:
+  "reglas_seleccion": {
+    "criterios": [
+      "Si la pregunta es de tipo *definición o contexto general* → Wikipedia",
+      "Si la pregunta implica cálculo, fórmulas o datos científicos → Wolfram|Alpha",
+      "Si la pregunta se refiere a clima, temperatura, precipitaciones → OpenWeatherMap",
+      "Si se solicitan conversiones de moneda → CurrencyLayer",
+      "Si se piden noticias actuales → NewsAPI",
+      "Si se necesita información bibliográfica → Google Books"
+    ],
+    "fallback
+Podés crearlo así copio y pego así funciona en la aplicación
+A continuación tienes **todo listo para copiar‑pegar** en tu proyecto.  
+El archivo está escrito en **GROQ** (formato `.groq`) y devuelve un JSON con la lista de servicios de “fallback” que puedes invocar cuando la IA no disponga de la información solicitada.
+
+Solo debes crear el archivo, pegar el contenido y, si lo deseas, adaptar los campos que tengan `TU_…` con tus propias credenciales o URLs.
+
+---
+
+## `fallback‑servicios.groq`
+
+```groq
+// ----------------------------------------------------------
+//  Catálogo de servicios de respaldo (fallback)
+//  Uso: copiar este archivo en tu proyecto y ejecutar el query
+//  en la consola de GROQ (Playground, Sanity Studio, etc.).
+// ----------------------------------------------------------
+
+{
+  // ------------------------------------------------------
+  //  Lista de servicios disponibles
+  // ------------------------------------------------------
+  "servicios": [
+    {
+      "nombre": "Wikipedia API",
+      "descripcion": "Enciclopedia libre; útil para definiciones, datos históricos y contexto general.",
+      "urlBase": "https://en.wikipedia.org/w/api.php",
+      "auth": "Ninguna (uso público, respetar límite de peticiones)",
+      "ejemplo": {
+        "accion": "Obtener resumen de artículo",
+        "url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts&exintro&explaintext&format=json&titles=Inteligencia_artificial",
+        "respuestaEsperada": "campo `extract` con el resumen del artículo"
+      }
+    },
+
+    {
+      "nombre": "Wolfram|Alpha API",
+      "descripcion": "Motor computacional para cálculos, datos científicos, conversiones y respuestas estructuradas.",
+      "urlBase": "https://api.wolframalpha.com/v2/query",
+      "auth": "Clave de aplicación (`appId`) como parámetro de query",
+      "ejemplo": {
+        "accion": "Resolver una ecuación cuadrática",
+        "url": "https://api.wolframalpha.com/v2/query?input=solve+x^2-5x+6=0&format=plaintext&output=JSON&appid=TU_APP_ID",
+        "respuestaEsperada": "campo `pods` con la solución paso‑a‑paso"
+      }
+    },
+
+    {
+      "nombre": "OpenWeatherMap API",
+      "descripcion": "Datos meteorológicos actuales y pronósticos por ciudad o coordenadas.",
+      "urlBase": "https://api.openweathermap.org/data/2.5",
+      "auth": "Clave API (`appid`) en la querystring",
+      "ejemplo": {
+        "accion": "Clima actual en Buenos Aires",
+        "url": "https://api.openweathermap.org/data/2.5/weather?q=Buenos%20Aires&units=metric&lang=es&appid=TU_API_KEY",
+        "respuestaEsperada": "campos `weather` y `main` con descripción y temperatura"
+      }
+    },
+
+    {
+      "nombre": "CurrencyLayer API",
+      "descripcion": "Cotizaciones de divisas en tiempo real y conversiones.",
+      "urlBase": "http://api.currencylayer.com",
+      "auth": "Clave de acceso (`access_key`) como parámetro",
+      "ejemplo": {
+        "accion": "Tasa USD → EUR",
+        "url": "http://api.currencylayer.com/live?access_key=TU_ACCESS_KEY&currencies=EUR&source=USD&format=1",
+        "respuestaEsperada": "campo `quotes` con la tasa `USDEUR`"
+      }
+    },
+
+    {
+      "nombre": "NewsAPI",
+      "descripcion": "Búsqueda de noticias recientes en múltiples fuentes y en varios idiomas.",
+      "urlBase": "https://newsapi.org/v2",
+      "auth": "Clave API (`apiKey`) en encabezado `X-Api-Key` o como querystring",
+      "ejemplo": {
+        "accion": "Últimas noticias sobre IA",
+        "url": "https://newsapi.org/v2/everything?q=inteligencia%20artificial&language=es&sortBy=publishedAt&apiKey=TU_API_KEY",
+        "respuestaEsperada": "array `articles` con título, descripción y URL"
+      }
+    },
+
+    {
+      "nombre": "Google Books API",
+      "descripcion": "Búsqueda de libros y obtención de metadatos (título, autores, vista previa, etc.).",
+      "urlBase": "https://www.googleapis.com/books/v1",
+      "auth": "Sin autenticación para búsquedas públicas (límite 1 000 peticiones/día)",
+      "ejemplo": {
+        "accion": "Buscar libros sobre aprendizaje automático",
+        "url": "https://www.googleapis.com/books/v1/volumes?q=aprendizaje+autom%C3%A1tico&langRestrict=es&maxResults=5",
+        "respuestaEsperada": "campo `items` con los libros encontrados"
+      }
+    }
+
+    // ------------------------------------------------------
+    //  Añade aquí más servicios siguiendo la misma estructura
+    // ------------------------------------------------------
+  ],
+
+  // ------------------------------------------------------
+  //  Reglas simples de selección (puedes usarlas en tu código)
+  // ------------------------------------------------------
+  "reglasSeleccion": [
+    {
+      "criterio": "Definición / contexto general",
+      "servicio": "Wikipedia API"
+    },
+    {
+      "criterio": "Cálculo, fórmulas, datos científicos",
+      "servicio": "Wolfram|Alpha API"
+    },
+    {
+      "criterio": "Clima y tiempo atmosférico",
+      "servicio": "OpenWeatherMap API"
+    },
+    {
+      "criterio": "Conversión de divisas",
+      "servicio": "CurrencyLayer API"
+    },
+    {
+      "criterio": "Noticias actuales",
+      "servicio": "NewsAPI"
+    },
+    {
+      "criterio": "Información bibliográfica / libros",
+      "servicio": "Google Books API"
+    }
+  ],
+
+  // ------------------------------------------------------
+  //  In
+Me creaste el archivo compatible con esta versión de aplicación? Así funciona
+¡Claro! A continuación tienes el archivo **`fallback‑servicios.groq`** listo para copiar‑pegar en tu proyecto y ejecutarlo directamente desde la consola de GROQ (Playground de Sanity, tu propio backend o cualquier cliente que acepte consultas GROQ).  
+
+El query devuelve un JSON estructurado que tu aplicación puede consumir para decidir cuál servicio de “fallback” invocar cuando la IA no tenga una respuesta.
+
+---
+
+## 📄 Archivo `fallback‑servicios.groq`
+
+```groq
+// ----------------------------------------------------------
+//  Catálogo de servicios de respaldo (fallback)
+//  Copia este contenido en un archivo *.groq* y ejecútalo
+//  en la consola de GROQ de tu aplicación.
+// ----------------------------------------------------------
+
+{
+  // ------------------------------------------------------
+  //  Lista de servicios disponibles
+  // ------------------------------------------------------
+  "servicios": [
+    {
+      "nombre": "Wikipedia API",
+      "descripcion": "Enciclopedia libre; útil para definiciones, datos históricos y contexto general.",
+      "urlBase": "https://en.wikipedia.org/w/api.php",
+      "auth": "Ninguna (uso público, respetar límite de peticiones)",
+      "ejemplo": {
+        "accion": "Obtener resumen de artículo",
+        "url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts&exintro&explaintext&format=json&titles=Inteligencia_artificial",
+        "respuestaEsperada": "campo `extract` con el resumen del artículo"
+      }
+    },
+
+    {
+      "nombre": "Wolfram|Alpha API",
+      "descripcion": "Motor computacional para cálculos, datos científicos, conversiones y respuestas estructuradas.",
+      "urlBase": "https://api.wolframalpha.com/v2/query",
+      "auth": "Clave de aplicación (`appId`) como parámetro de query",
+      "ejemplo": {
+        "accion": "Resolver una ecuación cuadrática",
+        "url": "https://api.wolframalpha.com/v2/query?input=solve+x^2-5x+6=0&format=plaintext&output=JSON&appid=TU_APP_ID",
+        "respuestaEsperada": "campo `pods` con la solución paso‑a‑paso"
+      }
+    },
+
+    {
+      "nombre": "OpenWeatherMap API",
+      "descripcion": "Datos meteorológicos actuales y pronósticos por ciudad o coordenadas.",
+      "urlBase": "htt
