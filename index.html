@@ -1,88 +1,47 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111426">
-<meta name="description" content="URIEL IA, tu asistente personal.">
-<title>URIEL IA</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111426"><meta name="description" content="GENESIS IA, tu asistente personal multi-inteligencia.">
+<title>GENESIS IA</title>
 <style>
-:root{--bg:#0e1020;--panel:#191c33;--line:#343957;--text:#f7f7ff;--muted:#b5b8d2;--accent:#7868e8}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#242044 0,#0e1020 58%);color:var(--text);font-family:system-ui,Arial,sans-serif}
-header{text-align:center;padding:17px 12px;background:#17182d;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}
-h1{margin:0;color:#b6aaff;font-size:25px}header p{margin:5px;color:var(--muted);font-size:14px}#dateLine{font-size:12px;color:#a8a9c6}
-main{width:min(100%,900px);margin:auto;padding:13px}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
-button{border:0;border-radius:12px;background:var(--accent);color:white;font-weight:700;padding:12px 14px;font-size:15px;min-height:44px;cursor:pointer}
-button:disabled{opacity:.55}.tab{background:var(--panel);border:1px solid var(--line);color:var(--muted)}.tab.active{background:var(--accent);color:white}
-.panel{display:none;background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;min-height:380px}.panel.active{display:block}
-h2{font-size:20px;margin:0 0 7px}.hint,.small{color:var(--muted);font-size:13px;line-height:1.5}
-textarea,input,select{width:100%;padding:13px;border:1px solid #484d70;border-radius:11px;background:#101328;color:white;font:16px system-ui;margin:6px 0 10px}
-textarea{min-height:100px;resize:vertical}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.secondary{background:#353956}
-#messages{height:42vh;min-height:230px;max-height:440px;overflow:auto;margin:10px 0}
-.msg{padding:12px 14px;border-radius:13px;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45}
-.user{background:#39345f;margin-left:8%}.bot{background:#252a45;margin-right:8%}
-#chatForm{display:flex;gap:8px;align-items:stretch}#chatInput{flex:1;min-height:50px;margin:0}
-.status{white-space:pre-wrap;font-size:13px;color:#c8c4ff;margin-top:10px}.error{color:#ffaaaa}
-.output{margin-top:12px}.output img{display:block;max-width:100%;max-height:500px;object-fit:contain;margin:10px auto;border-radius:12px;background:white}
-audio{width:100%}footer{text-align:center;color:#777d9d;font-size:12px;padding:18px}
-@media(max-width:560px){main{padding:9px}.tabs{grid-template-columns:repeat(2,1fr)}.panel{padding:12px}#chatForm{flex-direction:column}#chatInput{width:100%}#messages{height:38vh}}
-</style>
-</head>
+:root{color-scheme:dark;--bg:#0d1020;--panel:#191d35;--line:#353b5e;--text:#f7f7ff;--muted:#b7bbd4;--accent:#7969ed;--good:#42c58a;--bad:#ff8888}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#242044 0,#0d1020 58%);color:var(--text);font-family:system-ui,Arial,sans-serif}
+header{text-align:center;padding:18px 12px;background:#17182d;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}h1{margin:0;color:#c0b6ff;font-size:26px}header p{margin:5px;color:var(--muted);font-size:14px}#dateLine{font-size:12px;color:#a8a9c6}
+main{width:min(100%,900px);margin:auto;padding:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;justify-content:space-between}.toolbar label{font-size:13px;color:var(--muted);display:block;margin-bottom:4px}select,textarea{width:100%;padding:13px;border:1px solid #484d70;border-radius:11px;background:#101328;color:white;font:16px system-ui}#provider{min-width:210px;width:auto;max-width:100%;padding:10px}button{border:0;border-radius:12px;background:var(--accent);color:white;font-weight:700;padding:12px 15px;font-size:15px;min-height:44px;cursor:pointer}button:disabled{opacity:.55;cursor:wait}.secondary{background:#353956}.providerBox{margin:12px 0}.hint,.small{color:var(--muted);font-size:13px;line-height:1.5}#messages{height:48vh;min-height:260px;max-height:560px;overflow:auto;margin:13px 0;padding:4px}.msg{padding:12px 14px;border-radius:13px;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}.user{background:#39345f;margin-left:8%}.assistant{background:#252a45;margin-right:8%}.system{color:var(--muted);font-size:13px;text-align:center;padding:8px}#chatForm{display:flex;gap:9px;align-items:stretch}#chatInput{flex:1;min-height:54px;max-height:180px;resize:vertical;margin:0}#sendButton{min-width:100px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.status{white-space:pre-wrap;font-size:13px;color:#c8c4ff;margin-top:10px;min-height:18px}.error{color:var(--bad)}.good{color:var(--good)}footer{text-align:center;color:#777d9d;font-size:12px;padding:18px}
+@media(max-width:600px){main{padding:9px}.panel{padding:11px}#chatForm{flex-direction:column}#sendButton{width:100%}#messages{height:43vh}.toolbar{align-items:stretch}.toolbar>div{width:100%}#provider{width:100%}}
+</style></head>
 <body>
-<header><h1>✧ URIEL IA</h1><p>Tu asistente personal creativo</p><div id="dateLine">Iniciando…</div></header>
-<main>
-<nav class="tabs" aria-label="Herramientas">
-<button class="tab active" data-panel="chat" type="button">💬 Chat</button>
-<button class="tab" data-panel="image" type="button">🎨 Imágenes</button>
-<button class="tab" data-panel="sticker" type="button">✨ Stickers</button>
-<button class="tab" data-panel="music" type="button">🎵 Música</button>
-<button class="tab" data-panel="voice" type="button">🎙️ Voz</button>
-<button class="tab" data-panel="video" type="button">🎬 Video</button>
-</nav>
-<section class="panel active" id="panel-chat">
-<h2>Conversá con URIEL</h2><p class="hint">El chat usa Gemini. El historial se conserva en este navegador.</p>
-<div class="actions"><button id="newChat" class="secondary" type="button">＋ Nuevo chat</button><button id="clearHistory" class="secondary" type="button">Borrar historial</button></div>
+<header><h1>✧ GENESIS IA</h1><p>Tu asistente personal · Sistema multi-IA</p><div id="dateLine">Iniciando…</div></header>
+<main><section class="panel">
+<div class="toolbar"><div><strong>Chat inteligente</strong><div class="hint">Elegí una IA o dejá que GENESIS seleccione automáticamente.</div></div><button id="newChat" class="secondary" type="button">＋ Nuevo chat</button></div>
+<div class="providerBox"><label for="provider">Inteligencia artificial</label><select id="provider"><option value="auto">Automático (respaldo disponible)</option></select><div id="providerInfo" class="hint">Comprobando proveedores configurados…</div></div>
 <div id="messages" role="log" aria-live="polite"></div>
 <form id="chatForm"><textarea id="chatInput" maxlength="8000" placeholder="Escribí tu mensaje…" required></textarea><button id="sendButton" type="submit">Enviar</button></form>
-<div class="actions"><button id="dictate" class="secondary" type="button">🎙️ Dictar mensaje</button></div><div class="status" id="chatStatus" role="status"></div>
-</section>
-<section class="panel" id="panel-image"><h2>Crear imágenes</h2><p class="hint">La generación requiere que tu clave tenga acceso al modelo de imágenes.</p><textarea id="imagePrompt" maxlength="1500" placeholder="Describí la imagen…"></textarea><button id="makeImage" type="button">Generar imagen</button><div class="status" id="imageStatus"></div><div class="output" id="imageOutput"></div></section>
-<section class="panel" id="panel-sticker"><h2>Crear stickers</h2><p class="hint">Creá una pegatina original con contorno blanco.</p><textarea id="stickerPrompt" maxlength="1500" placeholder="Describí el sticker…"></textarea><button id="makeSticker" type="button">Generar sticker</button><div class="status" id="stickerStatus"></div><div class="output" id="stickerOutput"></div></section>
-<section class="panel" id="panel-music"><h2>Música</h2><p class="hint">Este módulo todavía no está conectado a un generador de audio.</p><div class="status">En preparación. No se enviarán solicitudes que fallen.</div></section>
-<section class="panel" id="panel-voice"><h2>Centro de voz</h2><p class="hint">Usa las voces instaladas en tu navegador o teléfono.</p><label class="small" for="voiceSelect">Elegir voz</label><select id="voiceSelect"></select><label class="small" for="voiceRate">Velocidad</label><select id="voiceRate"><option value="0.85">Lenta</option><option value="1" selected>Normal</option><option value="1.15">Rápida</option></select><div class="actions"><button id="voiceTest" type="button">🔊 Probar voz</button><button id="voiceLast" class="secondary" type="button">Escuchar última respuesta</button><button id="voiceStop" class="secondary" type="button">Detener</button></div><div class="status" id="voiceStatus"></div></section>
-<section class="panel" id="panel-video"><h2>Video</h2><p class="hint">El módulo de video queda reservado para una próxima actualización.</p></section>
-</main><footer>URIEL IA · Asistente personal</footer>
+<div class="actions"><button id="dictate" class="secondary" type="button">🎙️ Dictar</button><button id="speakLast" class="secondary" type="button">🔊 Escuchar respuesta</button><button id="stopVoice" class="secondary" type="button">Detener voz</button><button id="clearHistory" class="secondary" type="button">Borrar historial</button></div>
+<div class="status" id="chatStatus" role="status"></div>
+</section><p class="hint">Modo sin conexión: conserva la interfaz y el historial en este dispositivo. Para obtener respuestas de IA necesitás conexión a Internet y un proveedor disponible.</p></main>
+<footer>GENESIS IA · Proyecto personal</footer>
 <script>
 "use strict";
-const $=id=>document.getElementById(id);
-let history=[];let lastReply="";let busy=false;let recognition=null;
-try{history=JSON.parse(localStorage.getItem("uriel_chat_history")||"[]");if(!Array.isArray(history))history=[];}catch{history=[];}
-function save(){try{localStorage.setItem("uriel_chat_history",JSON.stringify(history.slice(-80)));}catch{}}
-function status(id,msg,error=false){$(id).textContent=msg;$(id).classList.toggle("error",error);}
-function showPanel(name){document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.panel===name));document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id==="panel-"+name));}
-document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>showPanel(b.dataset.panel)));
-function draw(){const box=$("messages");box.replaceChildren();if(!history.length){const d=document.createElement("div");d.className="msg bot";d.textContent="¡Hola! Soy URIEL IA. ¿En qué puedo ayudarte?";box.append(d);return;}history.forEach(m=>{const d=document.createElement("div");d.className="msg "+(m.role==="user"?"user":"bot");d.textContent=m.content;box.append(d);});box.scrollTop=box.scrollHeight;}
+const $=id=>document.getElementById(id);let history=[];let busy=false;let lastReply="";let recognition=null;
+try{history=JSON.parse(localStorage.getItem("genesis_chat_history")||"[]");if(!Array.isArray(history))history=[];}catch{history=[];}
+function save(){try{localStorage.setItem("genesis_chat_history",JSON.stringify(history.slice(-80)));}catch{}}
+function setStatus(message,error=false){$("chatStatus").textContent=message;$("chatStatus").classList.toggle("error",error);}
+function draw(){const box=$("messages");box.replaceChildren();if(!history.length){const d=document.createElement("div");d.className="msg assistant";d.textContent="¡Hola! Soy GENESIS IA. ¿En qué puedo ayudarte?";box.append(d);return;}for(const m of history){const d=document.createElement("div");d.className="msg "+(m.role==="user"?"user":"assistant");d.textContent=m.content;box.append(d);}box.scrollTop=box.scrollHeight;}
 function add(role,content){history.push({role,content:String(content)});history=history.slice(-80);save();draw();}
-async function jsonResponse(r){const raw=await r.text();let d={};try{d=raw?JSON.parse(raw):{};}catch{throw new Error("El servidor devolvió una respuesta no válida.");}if(!r.ok)throw new Error(d.error||"Error HTTP "+r.status);return d;}
-$("chatForm").addEventListener("submit",async e=>{e.preventDefault();if(busy)return;const input=$("chatInput"),msg=input.value.trim();if(!msg)return;add("user",msg);input.value="";busy=true;$("sendButton").disabled=true;$("sendButton").textContent="Pensando…";status("chatStatus","URIEL está preparando una respuesta…");try{const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:history.slice(-20)})});const d=await jsonResponse(r);if(!d.reply)throw new Error("Gemini no devolvió una respuesta.");lastReply=d.reply;add("assistant",d.reply);status("chatStatus","");}catch(err){history.pop();save();draw();input.value=msg;status("chatStatus","No se pudo responder: "+err.message,true);}finally{busy=false;$("sendButton").disabled=false;$("sendButton").textContent="Enviar";}});
-$("newChat").addEventListener("click",()=>{if(busy)return;history=[];save();draw();status("chatStatus","Nuevo chat iniciado.");});
-$("clearHistory").addEventListener("click",()=>{if(confirm("¿Borrar todo el historial guardado en este navegador?")){history=[];save();draw();lastReply="";}});
-async function makeImage(endpoint,promptId,buttonId,statusId,outputId){const prompt=$(promptId).value.trim();if(!prompt){status(statusId,"Escribí una descripción primero.",true);return;}const b=$(buttonId);b.disabled=true;b.textContent="Generando…";$(outputId).replaceChildren();status(statusId,"Esperá mientras se genera la imagen…");try{const r=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt})});const d=await jsonResponse(r);if(!d.image)throw new Error("El servidor no devolvió una imagen.");const img=document.createElement("img");img.alt="Imagen creada por URIEL IA";img.src="data:"+(d.mimeType||"image/jpeg")+";base64,"+d.image;const a=document.createElement("a");a.href=img.src;a.download=endpoint.includes("sticker")?"uriel-sticker.jpg":"uriel-imagen.jpg";a.textContent="Guardar imagen";a.className="download";$(outputId).append(img,a);status(statusId,"Imagen generada.");}catch(err){status(statusId,err.message,true);}finally{b.disabled=false;b.textContent=buttonId==="makeSticker"?"Generar sticker":"Generar imagen";}}
-$("makeImage").addEventListener("click",()=>makeImage("/api/generate-image","imagePrompt","makeImage","imageStatus","imageOutput"));
-$("makeSticker").addEventListener("click",()=>makeImage("/api/generate-sticker","stickerPrompt","makeSticker","stickerStatus","stickerOutput"));
-function voices(){const sel=$("voiceSelect");const list=window.speechSynthesis?.getVoices?.()||[];sel.replaceChildren();list.forEach((v,i)=>{const o=document.createElement("option");o.value=String(i);o.textContent=v.name+" ("+v.lang+")";sel.append(o);});const es=list.findIndex(v=>v.lang.toLowerCase().startsWith("es"));if(es>=0)sel.value=String(es);status("voiceStatus",list.length?"Voces disponibles: "+list.length:"El navegador todavía no informó voces.");}
-function speak(t){if(!("speechSynthesis"in window)){status("voiceStatus","Este navegador no admite voz.",true);return;}if(!t){status("voiceStatus","Todavía no hay respuesta para escuchar.");return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const list=speechSynthesis.getVoices();const v=list[Number($("voiceSelect").value)];if(v){u.voice=v;u.lang=v.lang;}else u.lang="es-AR";u.rate=Number($("voiceRate").value)||1;u.onstart=()=>status("voiceStatus","URIEL está hablando…");u.onend=()=>status("voiceStatus","Reproducción terminada.");u.onerror=()=>status("voiceStatus","No se pudo reproducir la voz.",true);speechSynthesis.speak(u);}
-if("speechSynthesis"in window){voices();speechSynthesis.onvoiceschanged=voices;}
-$("voiceTest").addEventListener("click",()=>speak("Hola, soy URIEL IA. Esta es una prueba de voz."));
-$("voiceLast").addEventListener("click",()=>speak(lastReply||history.filter(m=>m.role==="assistant").slice(-1)[0]?.content||""));
-$("voiceStop").addEventListener("click",()=>{speechSynthesis.cancel();status("voiceStatus","Audio detenido.");});
-$("dictate").addEventListener("click",()=>{const API=window.SpeechRecognition||window.webkitSpeechRecognition;if(!API){status("chatStatus","El reconocimiento de voz no está disponible en este navegador. Probá con Chrome y habilitá el micrófono.",true);return;}if(recognition){try{recognition.abort();}catch{}}recognition=new API();recognition.lang="es-AR";recognition.interimResults=false;recognition.maxAlternatives=1;recognition.onresult=e=>{$("chatInput").value=e.results[0][0].transcript;$("chatInput").focus();status("chatStatus","Dictado recibido. Revisá el texto y tocá Enviar.");};recognition.onerror=e=>status("chatStatus","No se pudo usar el micrófono: "+e.error,true);recognition.start();status("chatStatus","Escuchando…");});
+async function readJson(response){const raw=await response.text();let data={};try{data=raw?JSON.parse(raw):{};}catch{throw new Error("El servidor devolvió una respuesta no válida.");}if(!response.ok)throw new Error(data.error||"Error HTTP "+response.status);return data;}
+async function loadProviders(){try{const r=await fetch("/api/providers");const data=await readJson(r);const sel=$("provider");sel.replaceChildren();for(const p of data.providers||[]){const o=document.createElement("option");o.value=p.id;o.textContent=p.name+(p.available?"":" · no configurado");o.disabled=!p.available;sel.append(o);}sel.value="auto";const names=(data.providers||[]).filter(p=>p.available&&p.id!=="auto").map(p=>p.name);$("providerInfo").textContent=names.length?"Disponibles: "+names.join(", "):"No hay proveedores configurados.";}catch(e){$("providerInfo").textContent="No se pudo consultar la configuración del servidor.";}}
+$("chatForm").addEventListener("submit",async e=>{e.preventDefault();if(busy)return;const input=$("chatInput"),message=input.value.trim();if(!message)return;add("user",message);input.value="";busy=true;$("sendButton").disabled=true;$("sendButton").textContent="Pensando…";setStatus("GENESIS IA está preparando una respuesta…");try{const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:history.slice(-20),provider:$("provider").value})});const data=await readJson(response);if(!data.reply)throw new Error("El proveedor no devolvió una respuesta.");lastReply=data.reply;add("assistant",data.reply);setStatus("Respondió: "+(data.providerName||data.provider||"IA")+(data.model?" · "+data.model:""));}catch(error){history.pop();save();draw();input.value=message;setStatus("No se pudo responder: "+error.message,true);}finally{busy=false;$("sendButton").disabled=false;$("sendButton").textContent="Enviar";}});
+$("newChat").addEventListener("click",()=>{if(busy)return;history=[];save();draw();lastReply="";setStatus("Nuevo chat iniciado.");});
+$("clearHistory").addEventListener("click",()=>{if(confirm("¿Borrar el historial guardado en este dispositivo?")){history=[];save();draw();lastReply="";setStatus("Historial borrado.");}});
+function speak(text){if(!( "speechSynthesis" in window)){setStatus("Este navegador no admite lectura por voz.",true);return;}if(!text){setStatus("Todavía no hay una respuesta para escuchar.");return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="es-AR";u.rate=1;u.onstart=()=>setStatus("GENESIS IA está hablando…");u.onend=()=>setStatus("Lectura terminada.");speechSynthesis.speak(u);}
+$("speakLast").addEventListener("click",()=>speak(lastReply||history.filter(m=>m.role==="assistant").slice(-1)[0]?.content||""));
+$("stopVoice").addEventListener("click",()=>{if("speechSynthesis"in window)speechSynthesis.cancel();setStatus("Voz detenida.");});
+$("dictate").addEventListener("click",()=>{const API=window.SpeechRecognition||window.webkitSpeechRecognition;if(!API){setStatus("El dictado no está disponible en este navegador. Probá Chrome y habilitá el micrófono.",true);return;}if(recognition){try{recognition.abort();}catch{}}recognition=new API();recognition.lang="es-AR";recognition.interimResults=false;recognition.maxAlternatives=1;recognition.onresult=e=>{$("chatInput").value=e.results[0][0].transcript;$("chatInput").focus();setStatus("Dictado recibido. Revisá el texto y tocá Enviar.");};recognition.onerror=e=>setStatus("Error de micrófono: "+e.error,true);recognition.start();setStatus("Escuchando…");});
 fetch("/api/date").then(r=>r.json()).then(d=>$("dateLine").textContent=(d.date||"")+" · "+(d.time||"")).catch(()=>$("dateLine").textContent=new Date().toLocaleString("es-AR"));
-draw();
-</script>
-</body>
-    </html>
-    
+if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/service-worker.js").catch(()=>{}));}
+draw();loadProviders();
+</script></body></html>
+
+
