@@ -1,429 +1,145 @@
 import express from "express";
-import { GoogleGenAI } from "@google/genai";
 import path from "node:path";
 
 const app = express();
 const PORT = process.env.PORT || 10000;
-const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
+const KEYS = {
+  gemini: process.env.GEMINI_API_KEY,
+  groq: process.env.GROQ_API_KEY,
+  openrouter: process.env.OPENROUTER_API_KEY,
+  openai: process.env.OPENAI_API_KEY,
+  anthropic: process.env.ANTHROPIC_API_KEY,
+  deepseek: process.env.DEEPSEEK_API_KEY,
+  mistral: process.env.MISTRAL_API_KEY
+};
+const MODELS = {
+  gemini: process.env.GEMINI_MODEL || "gemini-4-hydrogen",
+  groq: process.env.GROQ_MODEL || "",
+  openrouter: process.env.OPENROUTER_MODEL || "openrouter/free",
+  openai: process.env.OPENAI_MODEL || "gpt-4.1-mini",
+  anthropic: process.env.ANTHROPIC_MODEL || "claude-3-5-haiku-latest",
+  deepseek: process.env.DEEPSEEK_MODEL || "deepseek-chat",
+  mistral: process.env.MISTRAL_MODEL || "mistral-small-latest"
+};
 
 app.use(express.json({ limit: "2mb" }));
-// ARCHIVOS PARA INSTALAR GENESIS IA Y USARLA SIN CONEXION
-app.get("/manifest.webmanifest", (req, res) => {
-  res.setHeader("Content-Type", "application/manifest+json");
-  res.sendFile(path.join(process.cwd(), "manifest.webmanifest"));
+app.use(express.static(process.cwd(), { index: false }));
+app.get("/", (_req, res) => res.sendFile(path.join(process.cwd(), "index.html")));
+app.get("/manifest.webmanifest", (_req, res) => {
+  res.type("application/manifest+json").sendFile(path.join(process.cwd(), "manifest.webmanifest"));
+});
+app.get("/service-worker.js", (_req, res) => {
+  res.type("application/javascript").set("Cache-Control", "no-cache").sendFile(path.join(process.cwd(), "service-worker.js"));
 });
 
-app.get("/service-worker.js", (req, res) => {
-  res.setHeader("Content-Type", "application/javascript");
-  res.setHeader("Cache-Control", "no-cache");
-  res.sendFile(path.join(process.cwd(), "service-worker.js"));
-});
-
-app.get("/", (req, res) => {
-  res.sendFile(path.join(process.cwd(), "index.html"));
-});
-
-const ai = GEMINI_API_KEY
-  ? new GoogleGenAI({ apiKey: GEMINI_API_KEY })
-  : null;
-
-app.get("/health", (req, res) => {
-  res.json({
-    status: "ok",
-    service: "GENESIS IA",
-    version: "2.1.0-realtime",
-    date: new Date().toISOString(),
-    aiConfigured: Boolean(GEMINI_API_KEY)
-  });
-});
-
-app.get("/api/capabilities", (req, res) => {
-  res.json({
-    chat: {
-      status: GEMINI_API_KEY ? "configured_realtime_search" : "needs_api_key"
-    },
-    images: {
-      status: GEMINI_API_KEY ? "provider_configured_check_model_access" : "needs_api_key"
-    },
-    stickers: {
-      status: GEMINI_API_KEY ? "provider_configured_check_model_access" : "needs_api_key"
-    },
-    music: {
-      status: GEMINI_API_KEY ? "provider_configured_check_model_access" : "needs_api_key"
-    },
-    video: { status: "integration_pending" },
-    voice: { status: "integration_pending" },
-    offline: { status: "local_chat_history_only" }
-  });
-});
-
-app.get("/api/date", (req, res) => {
-  const now = new Date();
-
-  res.json({
-    iso: now.toISOString(),
-    date: new Intl.DateTimeFormat("es-AR", {
-      timeZone: "America/Argentina/Cordoba",
-      dateStyle: "full"
-    }).format(now),
-    time: new Intl.DateTimeFormat("es-AR", {
-      timeZone: "America/Argentina/Cordoba",
-      timeStyle: "medium"
-    }).format(now),
-    year: new Intl.DateTimeFormat("es-AR", {
-      timeZone: "America/Argentina/Cordoba",
-      year: "numeric"
-    }).format(now)
-  });
-});
-
-function requireKey(res) {
-  if (!GEMINI_API_KEY) {
-    res.status(500).json({
-      error: "Falta configurar GEMINI_API_KEY en Render."
-    });
-    return false;
-  }
-  return true;
+function configuredProviders() {
+  return Object.keys(KEYS).filter(name => Boolean(KEYS[name]) && (name !== "groq" || Boolean(MODELS.groq)));
 }
-
-function cleanPrompt(value, max = 1200) {
-  return typeof value === "string"
-    ? value.trim().slice(0, max)
-    : "";
+function providerLabel(name) {
+  return ({gemini:"Gemini",groq:"Groq",openrouter:"OpenRouter",openai:"OpenAI",anthropic:"Claude",deepseek:"DeepSeek",mistral:"Mistral"})[name] || name;
 }
-
-async function callInteractions(model, input, responseFormat, tools) {
-  const body = { model, input };
-
-  if (responseFormat) {
-    body.response_format = responseFormat;
-  }
-
-  if (tools) {
-    body.tools = tools;
-  }
-
-  const response = await fetch(
-    "https://generativelanguage.googleapis.com/v1beta/interactions",
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-goog-api-key": GEMINI_API_KEY
-      },
-      body: JSON.stringify(body)
-    }
-  );
-
-  const data = await response.json().catch(() => ({}));
-
-  if (!response.ok) {
-    throw new Error(
-      data?.error?.message ||
-      `Google API respondió HTTP ${response.status}.`
-    );
-  }
-
+function cleanMessages(input) {
+  if (!Array.isArray(input)) return [];
+  return input.filter(m => m && ["user","assistant"].includes(m.role))
+    .slice(-20).map(m => ({ role:m.role, content:String(m.content || "").slice(0,8000) }))
+    .filter(m => m.content.trim());
+}
+function systemPrompt() {
+  return "Sos GENESIS IA, un asistente personal inteligente. Respondé en español claro y natural. Sé útil, honesto y preciso. Si no sabés algo, decilo; no inventes datos, fuentes ni capacidades.";
+}
+async function readJson(response) {
+  const raw = await response.text();
+  let data;
+  try { data = raw ? JSON.parse(raw) : {}; }
+  catch { throw new Error(`El proveedor devolvió una respuesta no válida (HTTP ${response.status}).`); }
+  if (!response.ok) throw new Error(data?.error?.message || data?.error || `Error del proveedor: HTTP ${response.status}`);
   return data;
 }
-
-function getGeneratedOutput(data, type) {
-  const direct = type === "image"
-    ? data.output_image
-    : data.output_audio;
-
-  if (direct?.data) return direct;
-
-  for (const step of [...(data.steps || [])].reverse()) {
-    if (step.type !== "model_output") continue;
-
-    const content = step.content || [];
-
-    const result = content.find(item =>
-      item.type === type && item.data
-    );
-
-    if (result) return result;
-  }
-
-  return null;
+async function callGemini(messages) {
+  const conversation = messages.map(m => `${m.role === "assistant" ? "GENESIS IA" : "Usuario"}: ${m.content}`).join("\n\n");
+  const response = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
+    method:"POST",
+    headers:{"Content-Type":"application/json","x-goog-api-key":KEYS.gemini},
+    body:JSON.stringify({model:MODELS.gemini,input:`${systemPrompt()}\n\nConversación:\n${conversation}`})
+  });
+  const data = await readJson(response);
+  const reply = data.output_text || (data.steps || []).filter(s => s.type === "model_output")
+    .flatMap(s => s.content || []).filter(c => c.type === "text").map(c => c.text || "").join("\n");
+  if (!reply) throw new Error("Gemini no devolvió texto.");
+  return reply;
 }
-
-// EXTRAER FUENTES DE INTERNET
-
-function getSources(data) {
-  const sources = [];
-
-  for (const step of data.steps || []) {
-    if (step.type !== "model_output") continue;
-
-    for (const item of step.content || []) {
-      for (const annotation of item.annotations || []) {
-        if (
-          annotation.type === "url_citation" &&
-          annotation.url
-        ) {
-          sources.push({
-            title: annotation.title || "Fuente consultada",
-            url: annotation.url
-          });
-        }
-      }
-    }
-  }
-
-  return sources.filter((source, index, array) =>
-    array.findIndex(item => item.url === source.url) === index
-  );
+async function callOpenAICompatible(name, messages) {
+  const endpoints = {
+    groq:"https://api.groq.com/openai/v1/chat/completions",
+    openrouter:"https://openrouter.ai/api/v1/chat/completions",
+    openai:"https://api.openai.com/v1/chat/completions",
+    deepseek:"https://api.deepseek.com/chat/completions",
+    mistral:"https://api.mistral.ai/v1/chat/completions"
+  };
+  const response = await fetch(endpoints[name], {
+    method:"POST",
+    headers:{"Content-Type":"application/json",Authorization:`Bearer ${KEYS[name]}`,
+      ...(name === "openrouter" ? {"HTTP-Referer":process.env.APP_URL || "https://genesis-ia.onrender.com","X-Title":"GENESIS IA"} : {})},
+    body:JSON.stringify({model:MODELS[name],messages:[{role:"system",content:systemPrompt()},...messages],stream:false})
+  });
+  const data = await readJson(response);
+  const reply = data.choices?.[0]?.message?.content;
+  if (!reply) throw new Error(`${providerLabel(name)} no devolvió texto.`);
+  return typeof reply === "string" ? reply : JSON.stringify(reply);
 }
-
-// CHAT CON BÚSQUEDA EN INTERNET
-
-app.post("/api/chat", async (req, res) => {
-  try {
-    if (!requireKey(res)) return;
-
-    const messages = Array.isArray(req.body.messages)
-      ? req.body.messages
-      : [];
-
-    const validMessages = messages
-      .filter(m =>
-        m && ["user", "assistant"].includes(m.role)
-      )
-      .slice(-20)
-      .map(m => ({
-        role: m.role === "assistant" ? "Génesis IA" : "Usuario",
-        content: String(m.content || "").slice(0, 8000)
-      }))
-      .filter(m => m.content.trim());
-
-    if (!validMessages.length) {
-      return res.status(400).json({
-        error: "No recibí ningún mensaje."
-      });
-    }
-
-    const conversation = validMessages
-      .map(m => `${m.role}: ${m.content}`)
-      .join("\n\n");
-
-    const prompt =
-      "Sos GENESIS IA, un asistente inteligente que responde en español. " +
-      "Ayudá al usuario con claridad y precisión. " +
-      "Cuando la pregunta requiera información actual, noticias, precios, " +
-      "clima, resultados o acontecimientos recientes, utilizá Google Search " +
-      "para consultar información de Internet. No inventes resultados ni fuentes. " +
-      "Si consultás Internet, explicá la información encontrada y utilizá " +
-      "las fuentes disponibles. Si no podés verificar algo, decilo claramente.\n\n" +
-      "Conversación:\n" + conversation;
-
-    const data = await callInteractions(
-      "gemini-3.8-flash",
-      prompt,
-      null,
-      [{ type: "google_search" }]
-    );
-
-    const reply = data.output_text ||
-      (data.steps || [])
-        .filter(step => step.type === "model_output")
-        .flatMap(step => step.content || [])
-        .filter(item => item.type === "text")
-        .map(item => item.text || "")
-        .join("\n") ||
-      "Gemini no devolvió texto.";
-
-    return res.json({
-      reply,
-      sources: getSources(data),
-      realtime: true,
-      model: "gemini-3.8-flash"
-    });
-
-  } catch (error) {
-    console.error("Error en chat de GENESIS IA:", error);
-
-    return res.status(500).json({
-      error: error.message || "Error al comunicarse con Gemini."
-    });
+async function callClaude(messages) {
+  const response = await fetch("https://api.anthropic.com/v1/messages", {
+    method:"POST",headers:{"Content-Type":"application/json","x-api-key":KEYS.anthropic,"anthropic-version":"2023-06-01"},
+    body:JSON.stringify({model:MODELS.anthropic,max_tokens:1200,system:systemPrompt(),messages})
+  });
+  const data = await readJson(response);
+  const reply = (data.content || []).filter(x => x.type === "text").map(x => x.text).join("\n");
+  if (!reply) throw new Error("Claude no devolvió texto.");
+  return reply;
+}
+async function runProvider(name, messages) {
+  if (!KEYS[name]) throw new Error(`${providerLabel(name)} no está configurado en Render.`);
+  if (name === "gemini") return callGemini(messages);
+  if (name === "anthropic") return callClaude(messages);
+  return callOpenAICompatible(name, messages);
+}
+app.get("/health", (_req,res) => res.json({status:"ok",service:"GENESIS IA",version:"3.0.0-multi-ai",aiConfigured:configuredProviders().length>0,providers:configuredProviders()}));
+app.get("/api/providers", (_req,res) => {
+  const configured = configuredProviders();
+  res.json({default:configured.includes("gemini")?"gemini":configured[0]||"offline",providers:[{id:"auto",name:"Automático",available:configured.length>0},...Object.keys(KEYS).map(id=>({id,name:providerLabel(id),available:configured.includes(id)}))]});
+});
+app.get("/api/date", (_req,res) => {
+  const now = new Date();
+  res.json({iso:now.toISOString(),date:new Intl.DateTimeFormat("es-AR",{timeZone:"America/Argentina/Cordoba",dateStyle:"full"}).format(now),time:new Intl.DateTimeFormat("es-AR",{timeZone:"America/Argentina/Cordoba",timeStyle:"medium"}).format(now)});
+});
+app.get("/api/capabilities", (_req,res) => res.json({chat:{status:configuredProviders().length?"configured":"needs_api_key"},providers:configuredProviders(),offline:{status:"local_history_and_basic_interface"},images:{status:"not_enabled_in_multi_ai_chat_build"},voice:{status:"browser_speech_supported_when_available"}}));
+app.post("/api/chat", async (req,res) => {
+  const messages = cleanMessages(req.body?.messages);
+  if (!messages.length) return res.status(400).json({error:"No recibí ningún mensaje válido."});
+  const requested = String(req.body?.provider || "auto").toLowerCase();
+  const configured = configuredProviders();
+  if (!configured.length) return res.status(503).json({error:"No hay proveedores configurados. Agregá al menos GEMINI_API_KEY en Render."});
+  let order;
+  if (requested === "auto") {
+    // El modo automático solo usa proveedores que el usuario configuró. OpenRouter se fija en su router gratuito.
+    order = ["gemini","groq","openrouter"].filter(p => configured.includes(p));
+    if (!order.length) order = configured.slice(0,1);
+  } else {
+    if (!configured.includes(requested)) return res.status(400).json({error:`${providerLabel(requested)} no está configurado. Agregá su clave en Render para habilitarlo.`});
+    order = [requested];
   }
-});
-
-// GENERADOR DE IMÁGENES
-
-app.post("/api/generate-image", async (req, res) => {
-  try {
-    if (!requireKey(res)) return;
-
-    const prompt = cleanPrompt(req.body.prompt);
-
-    if (!prompt) {
-      return res.status(400).json({
-        error: "Escribí una descripción para la imagen."
-      });
+  const errors = [];
+  for (const provider of order) {
+    try {
+      const reply = await runProvider(provider,messages);
+      return res.json({reply,provider,providerName:providerLabel(provider),model:MODELS[provider],fallback:provider !== requested && requested !== "auto"});
+    } catch (error) {
+      console.error(`GENESIS IA ${provider}:`,error.message);
+      errors.push(`${providerLabel(provider)}: ${error.message}`);
     }
-
-    const data = await callInteractions(
-      "gemini-nano-banana-2.1",
-      `Generá una imagen original de alta calidad basada en esta instrucción: ${prompt}`,
-      {
-        type: "image",
-        mime_type: "image/jpeg",
-        aspect_ratio: "1:1",
-        image_size: "1K"
-      }
-    );
-
-    const image = getGeneratedOutput(data, "image");
-
-    if (!image?.data) {
-      throw new Error(
-        "El modelo no devolvió una imagen. Revisá el acceso al modelo y la cuota."
-      );
-    }
-
-    return res.json({
-      image: image.data,
-      mimeType: image.mime_type || "image/jpeg",
-      prompt
-    });
-
-  } catch (error) {
-    console.error("Error al generar imagen:", error);
-
-    return res.status(500).json({
-      error: error.message || "No se pudo generar la imagen."
-    });
   }
+  return res.status(502).json({error:"No se pudo obtener respuesta de las inteligencias configuradas.",details:errors});
 });
 
-// GENERADOR DE STICKERS
-
-app.post("/api/generate-sticker", async (req, res) => {
-  try {
-    if (!requireKey(res)) return;
-
-    const prompt = cleanPrompt(req.body.prompt);
-
-    if (!prompt) {
-      return res.status(400).json({
-        error: "Describí el sticker que querés crear."
-      });
-    }
-
-    const stickerPrompt =
-      "Diseñá un único sticker original, estilo ilustración limpia y expresiva, " +
-      "sujeto centrado, contorno blanco grueso tipo pegatina, sin texto salvo que se solicite, " +
-      "sin marcos ni elementos de interfaz. Fondo simple y uniforme. " +
-      `Descripción: ${prompt}`;
-
-    const data = await callInteractions(
-      "gemini-nano-banana-2.1",
-      stickerPrompt,
-      {
-        type: "image",
-        mime_type: "image/jpeg",
-        aspect_ratio: "1:1",
-        image_size: "1K"
-      }
-    );
-
-    const image = getGeneratedOutput(data, "image");
-
-    if (!image?.data) {
-      throw new Error(
-        "El modelo no devolvió el sticker. Probá otra descripción."
-      );
-    }
-
-    return res.json({
-      image: image.data,
-      mimeType: image.mime_type || "image/jpeg",
-      prompt
-    });
-
-  } catch (error) {
-    console.error("Error al generar sticker:", error);
-
-    return res.status(500).json({
-      error: error.message || "No se pudo generar el sticker."
-    });
-  }
-});
-
-// GENERADOR DE MÚSICA
-
-app.post("/api/generate-music", async (req, res) => {
-  try {
-    if (!requireKey(res)) return;
-
-    const prompt = cleanPrompt(req.body.prompt, 1800);
-    const style = cleanPrompt(req.body.style, 100);
-
-    const mode = req.body.mode === "instrumental"
-      ? "instrumental"
-      : "song";
-
-    if (!prompt) {
-      return res.status(400).json({
-        error: "Describí la música que querés crear."
-      });
-    }
-
-    const direction = mode === "instrumental"
-      ? "Crear una pieza completamente instrumental, sin voz ni letra cantada."
-      : "Crear una canción completa con voz cantada y letra original en español.";
-
-    const musicPrompt =
-      `${direction} ` +
-      `Estilo musical: ${style || "a elección según la descripción"}. ` +
-      `Idea y detalles: ${prompt}. ` +
-      "No imitar la voz de artistas reales ni copiar canciones existentes.";
-
-    const data = await callInteractions(
-      "lyria-3.5",
-      musicPrompt,
-      {
-        type: "audio"
-      }
-    );
-
-    const audio = getGeneratedOutput(data, "audio");
-
-    if (!audio?.data) {
-      throw new Error(
-        "El modelo no devolvió audio. Revisá el acceso al modelo y la cuota."
-      );
-    }
-
-    return res.json({
-      audio: audio.data,
-      mimeType: audio.mime_type || "audio/mpeg",
-      lyrics: data.output_text || "",
-      mode
-    });
-
-  } catch (error) {
-    console.error("Error al generar música:", error);
-
-    return res.status(500).json({
-      error: error.message || "No se pudo generar la música."
-    });
-  }
-});
-
-// INICIAR SERVIDOR
-
-app.listen(PORT, "0.0.0.0", () => {
-  console.log(`GENESIS IA funcionando en puerto ${PORT}`);
-});
-    
-
-      
+app.listen(PORT,"0.0.0.0",()=>console.log(`GENESIS IA multi-IA escuchando en puerto ${PORT}`));
   
-    
-
-
- 
